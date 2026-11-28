@@ -321,11 +321,9 @@ export default function EStampAndESignPage() {
                   <span className="flex items-center gap-1.5">
                     <BadgeCheck className="w-4 h-4 text-[#76bbf8]" /> Multi-State E-Stamping
                   </span>
-                  <span className="text-white/30 hidden sm:inline">•</span>
                   <span className="flex items-center gap-1.5">
                     <FileSignature className="w-4 h-4 text-[#76bbf8]" /> Aadhaar &amp; DSC eSign
                   </span>
-                  <span className="text-white/30 hidden sm:inline">•</span>
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> Section 5 IT Act Valid
                   </span>
@@ -406,12 +404,14 @@ export default function EStampAndESignPage() {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-[#76bbf8]/20 transition-all pointer-events-none" />
 
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-[#0088FF]/20 border border-[#38bdf8]/40 text-[#76bbf8] flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-[0_0_22px_rgba(0,136,255,0.4)] transition-all">
-                    <feature.icon className="w-6 h-6" />
+                  <div className="flex items-center gap-3.5 mb-3">
+                    <div className="w-11 h-11 rounded-2xl bg-[#0088FF]/20 border border-[#38bdf8]/40 text-[#76bbf8] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:shadow-[0_0_22px_rgba(0,136,255,0.4)] transition-all">
+                      <feature.icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-xl font-bold leading-snug text-white group-hover:text-[#76bbf8] transition-colors">
+                      {feature.title}
+                    </h3>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-white group-hover:text-[#76bbf8] transition-colors">
-                    {feature.title}
-                  </h3>
                   <p className="text-gray-300 text-sm leading-relaxed">
                     {feature.description}
                   </p>
@@ -743,12 +743,14 @@ export default function EStampAndESignPage() {
                 className="p-7 rounded-[26px] bg-[#0c101d]/90 border border-white/10 hover:border-purple-500/50 hover:bg-[#121629] transition-all duration-300 hover:-translate-y-1.5 group flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/10 text-[#76bbf8] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                    <uc.icon className="w-6 h-6" />
+                  <div className="flex items-center gap-3.5 mb-3">
+                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-white/10 text-[#76bbf8] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                      <uc.icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-lg font-bold leading-snug text-white group-hover:text-purple-300 transition-colors">
+                      {uc.title}
+                    </h3>
                   </div>
-                  <h3 className="text-lg font-bold mb-2 text-white group-hover:text-purple-300 transition-colors">
-                    {uc.title}
-                  </h3>
                   <p className="text-sm text-gray-300 leading-relaxed">
                     {uc.desc}
                   </p>

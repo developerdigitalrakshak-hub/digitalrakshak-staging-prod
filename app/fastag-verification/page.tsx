@@ -133,11 +133,8 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Clock className="w-4 h-4 text-[#76bbf8]" /> &lt; 300ms Latency</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><Database className="w-4 h-4 text-[#76bbf8]" /> 100% NPCI Sync</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% Uptime SLA</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><Landmark className="w-4 h-4 text-[#76bbf8]" /> 30+ Banks Covered</span>
                             </div>
                         </div>

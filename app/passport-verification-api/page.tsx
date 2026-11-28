@@ -156,11 +156,8 @@ function HeroSection() {
                             {/* Service Highlights */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[#76bbf8]" /> Passport Information</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><BadgeCheck className="w-4 h-4 text-[#76bbf8]" /> Applicant Details</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><FileText className="w-4 h-4 text-[#76bbf8]" /> Application Information</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> API-Based Integration</span>
                             </div>
                         </div>

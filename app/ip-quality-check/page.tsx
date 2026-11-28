@@ -127,11 +127,8 @@ function HeroSection() {
                             {/* Tag capabilities */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><Zap className="w-4 h-4 text-[#76bbf8]" /> &lt; 50ms Latency</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><Globe className="w-4 h-4 text-[#76bbf8]" /> Real-time Threat DB</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#76bbf8]" /> 99.99% SLA</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><Server className="w-4 h-4 text-[#76bbf8]" /> VPN / Tor / Proxy</span>
                             </div>
                         </div>

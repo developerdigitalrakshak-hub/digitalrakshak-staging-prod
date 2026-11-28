@@ -138,11 +138,8 @@ function HeroSection() {
                             {/* Service Highlights */}
                             <div className="flex items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-4 border-t border-white/10 flex-wrap text-white/80 text-[12.5px] sm:text-[13.5px]">
                                 <span className="flex items-center gap-1.5"><KeyRound className="w-4 h-4 text-[#76bbf8]" /> OTP Generation</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><Smartphone className="w-4 h-4 text-[#76bbf8]" /> Mobile Number Verification</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><ScanLine className="w-4 h-4 text-[#76bbf8]" /> API Integration</span>
-                                <span className="text-white/30 hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1.5"><UserCheck className="w-4 h-4 text-[#76bbf8]" /> User Authentication</span>
                             </div>
                         </div>

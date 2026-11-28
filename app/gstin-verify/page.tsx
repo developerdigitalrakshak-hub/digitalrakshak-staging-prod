@@ -216,10 +216,12 @@ export default function GSTINVerifyPage() {
               },
             ].map((benefit, i) => (
               <Card key={i} className={`p-6 border ${benefit.border} hover:shadow-lg transition-all duration-300 group`}>
-                <div className={`w-12 h-12 rounded-xl ${benefit.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <benefit.icon className={`w-6 h-6 ${benefit.color}`} />
+                <div className="flex items-center gap-3.5 mb-3">
+                  <div className={`w-11 h-11 rounded-xl ${benefit.bg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                    <benefit.icon className={`w-5 h-5 ${benefit.color}`} />
+                  </div>
+                  <h3 className="font-bold text-lg leading-snug text-foreground">{benefit.title}</h3>
                 </div>
-                <h3 className="font-bold text-lg mb-2 text-foreground">{benefit.title}</h3>
                 <p className="text-sm text-muted-foreground">{benefit.desc}</p>
               </Card>
             ))}

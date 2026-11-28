@@ -365,11 +365,11 @@ function WhyItMattersSection() {
                             key={i}
                             className={`p-6 rounded-2xl bg-[#0c101d]/90 backdrop-blur-xl border ${b.border} hover:border-blue-400/50 hover:shadow-[0_10px_30px_rgba(0,0,0,0.6)] transition-all duration-300 group`}
                         >
-                            <div className="flex gap-5">
-                                <div className={`w-12 h-12 rounded-xl ${b.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                                    <b.icon className={`w-6 h-6 ${b.color}`} />
+                            <div className="flex items-center gap-3.5 mb-3">
+                                <div className={`w-11 h-11 rounded-xl ${b.bg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
+                                    <b.icon className={`w-5 h-5 ${b.color}`} />
                                 </div>
-                                <h3 className="text-white font-bold text-lg mb-2">{b.title}</h3>
+                                <h3 className="text-white font-bold text-lg leading-snug">{b.title}</h3>
                             </div>
                             <p className="text-white/70 text-xs sm:text-sm leading-relaxed">{b.desc}</p>
                         </div>
@@ -733,14 +733,16 @@ function HowItWorksSection() {
                     {steps.map((item, i) => (
                         <div
                             key={i}
-                            className="relative overflow-hidden p-6 rounded-2xl bg-[#0c101d]/90 backdrop-blur-xl border border-white/10 hover:border-blue-400/40 hover:shadow-[0_10px_30px_rgba(0,0,0,0.6)] transition-all duration-300 group text-center flex flex-col justify-between"
+                            className="relative overflow-hidden p-6 rounded-2xl bg-[#0c101d]/90 backdrop-blur-xl border border-white/10 hover:border-blue-400/40 hover:shadow-[0_10px_30px_rgba(0,0,0,0.6)] transition-all duration-300 group text-left flex flex-col justify-between"
                         >
                             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500" />
                             <div>
-                                <div className="w-12 h-12 rounded-full bg-blue-500/20 text-[#76bbf8] font-black flex items-center justify-center mb-4 mx-auto text-base group-hover:scale-110 transition-transform">
-                                    {item.step}
+                                <div className="flex items-center gap-3.5 mb-3">
+                                    <div className="w-10 h-10 rounded-full bg-blue-500/20 text-[#76bbf8] font-black flex items-center justify-center shrink-0 text-sm group-hover:scale-110 transition-transform">
+                                        {item.step}
+                                    </div>
+                                    <h3 className="text-white text-base font-bold leading-snug">{item.title}</h3>
                                 </div>
-                                <h3 className="text-white text-base font-bold mb-2">{item.title}</h3>
                                 <p className="text-white/70 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
                             </div>
                         </div>
@@ -807,10 +809,12 @@ function KeyBenefitsSection() {
                             className="p-6 rounded-2xl bg-[#0c101d]/90 backdrop-blur-xl border border-white/10 hover:border-blue-400/40 hover:shadow-[0_10px_30px_rgba(0,0,0,0.6)] transition-all duration-300 group flex flex-col justify-between"
                         >
                             <div>
-                                <div className="w-12 h-12 rounded-xl bg-blue-500/15 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform text-[#76bbf8]">
-                                    <b.icon className="w-6 h-6" />
+                                <div className="flex items-center gap-3.5 mb-3">
+                                    <div className="w-11 h-11 rounded-xl bg-blue-500/15 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform text-[#76bbf8]">
+                                        <b.icon className="w-5 h-5" />
+                                    </div>
+                                    <h3 className="text-white font-bold text-lg leading-snug">{b.title}</h3>
                                 </div>
-                                <h3 className="text-white font-bold text-lg mb-2">{b.title}</h3>
                                 <p className="text-white/70 text-xs sm:text-sm leading-relaxed">{b.desc}</p>
                             </div>
                             <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-[#76bbf8]">
