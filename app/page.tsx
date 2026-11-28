@@ -106,10 +106,10 @@ export default function HomePage() {
     }, [nextTestimonial])
 
     const trustedCompanies = [
-        { name: "Infosys", logo: "https://companieslogo.com/img/orig/INFY-bf47e1fb.png?t=1720244492?height=40&width=120&text=Infosys" },
-        { name: "Wipro", logo: "https://companieslogo.com/img/orig/WIT-1453b096.png?t=1739861069?height=40&width=120&text=Wipro" },
-        { name: "HDFC Bank", logo: "https://companieslogo.com/img/orig/HDB-bb6241fe.png?t=1720244492?height=40&width=120&text=HDFC" },
-        { name: "ICICI Bank", logo: "https://companieslogo.com/img/orig/IBN-af38b5c0.png?t=1720244492?height=40&width=120&text=ICICI" },
+        { name: "Infosys", logo: "https://companieslogo.com/img/orig/INFY-bf47e1fb.png?t=1720244492?height=40&width=120&text=Infosys", isWordmark: true },
+        { name: "Wipro", logo: "https://companieslogo.com/img/orig/WIT-1453b096.png?t=1739861069?height=40&width=120&text=Wipro", isWordmark: true },
+        { name: "HDFC Bank", logo: "https://companieslogo.com/img/orig/HDB-bb6241fe.png?t=1720244492?height=40&width=120&text=HDFC", isWordmark: false },
+        { name: "ICICI Bank", logo: "https://companieslogo.com/img/orig/IBN-af38b5c0.png?t=1720244492?height=40&width=120&text=ICICI", isWordmark: false },
     ]
 
     const platformFeatures = [
@@ -322,15 +322,30 @@ export default function HomePage() {
                                     {trustedCompanies.slice(0, 4).map((company, index) => (
                                         <div
                                             key={index}
-                                            className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/30 rounded-xl p-3 sm:p-4 text-center transition-all flex items-center justify-center min-h-[70px]"
+                                            className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-blue-400/30 rounded-xl p-3 sm:p-4 text-center transition-all flex items-center justify-center gap-2.5 min-h-[70px]"
                                         >
-                                            <Image
-                                                src={company.logo || "/placeholder.svg"}
-                                                alt={`${company.name} logo`}
-                                                width={90}
-                                                height={34}
-                                                className="mx-auto filter brightness-0 invert opacity-80 hover:opacity-100 transition-all object-contain max-h-[30px]"
-                                            />
+                                            {company.isWordmark ? (
+                                                <Image
+                                                    src={company.logo || "/placeholder.svg"}
+                                                    alt={`${company.name} logo`}
+                                                    width={90}
+                                                    height={34}
+                                                    className="mx-auto filter brightness-0 invert opacity-85 hover:opacity-100 transition-all object-contain max-h-[30px]"
+                                                />
+                                            ) : (
+                                                <>
+                                                    <Image
+                                                        src={company.logo || "/placeholder.svg"}
+                                                        alt={`${company.name} logo`}
+                                                        width={28}
+                                                        height={28}
+                                                        className="w-7 h-7 object-contain rounded-sm shrink-0"
+                                                    />
+                                                    <span className="text-white/90 font-semibold text-sm tracking-tight whitespace-nowrap">
+                                                        {company.name}
+                                                    </span>
+                                                </>
+                                            )}
                                         </div>
                                     ))}
                                 </div>
@@ -1497,10 +1512,10 @@ export default function HomePage() {
                     <div className="bg-[#070d1e]/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 items-center">
                             {[
-                                { name: "NIST Framework", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/nsit-1.5.png.webp?height=80&width=80&text=NIST" },
-                                { name: "SOC 2 Type II", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/aicpa.webp?height=80&width=80&text=SOC2" },
-                                { name: "ISO 27001", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/iso.webp?height=80&width=80&text=ISO" },
-                                { name: "GDPR Compliant", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/gdpr.webp?height=80&width=80&text=GDPR" },
+                                { name: "NIST Framework", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/nsit-1.5.png.webp?height=80&width=80&text=NIST", invert: true },
+                                { name: "SOC 2 Type II", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/05/aicpa.webp?height=80&width=80&text=SOC2", invert: false },
+                                { name: "ISO 27001", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/iso.webp?height=80&width=80&text=ISO", invert: false },
+                                { name: "GDPR Compliant", logo: "https://cdn.hyperverge.co/wp-content/uploads/2024/02/gdpr.webp?height=80&width=80&text=GDPR", invert: false },
                             ].map((cert, index) => (
                                 <div key={index} className="text-center group bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-blue-400/30 rounded-2xl p-4 sm:p-5 transition-all">
                                     <div className="mb-3">
@@ -1509,7 +1524,7 @@ export default function HomePage() {
                                             alt={cert.name}
                                             width={80}
                                             height={80}
-                                            className="mx-auto filter brightness-0 invert opacity-75 group-hover:opacity-100 transition-all w-12 h-12 sm:w-16 sm:h-16 object-contain"
+                                            className={`mx-auto transition-all w-12 h-12 sm:w-16 sm:h-16 object-contain ${cert.invert ? "filter brightness-0 invert opacity-75 group-hover:opacity-100" : "opacity-90 group-hover:opacity-100"}`}
                                         />
                                     </div>
                                     <p className="text-xs sm:text-sm font-semibold text-white/80 group-hover:text-[#76bbf8] transition-colors">
