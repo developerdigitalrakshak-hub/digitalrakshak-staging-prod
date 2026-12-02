@@ -263,9 +263,8 @@ function BusinessEntityForm({
                             id="bus-name"
                             {...register("name")}
                             placeholder="John Doe"
-                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${
-                                errors.name ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
-                            }`}
+                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${errors.name ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
+                                }`}
                         />
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
                             <User className="h-4 w-4" />
@@ -289,9 +288,8 @@ function BusinessEntityForm({
                             id="bus-email"
                             {...register("email")}
                             placeholder="alex@company.com"
-                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${
-                                errors.email ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
-                            }`}
+                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${errors.email ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
+                                }`}
                         />
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
                             <Mail className="h-4 w-4" />
@@ -315,9 +313,8 @@ function BusinessEntityForm({
                             id="bus-company"
                             {...register("companyName")}
                             placeholder="Acme Corp"
-                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${
-                                errors.companyName ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
-                            }`}
+                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${errors.companyName ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
+                                }`}
                         />
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
                             <Building2 className="h-4 w-4" />
@@ -388,9 +385,8 @@ function BusinessEntityForm({
                                 id="bus-phone"
                                 {...register("phoneNumber")}
                                 placeholder="9876543210"
-                                className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${
-                                    errors.phoneNumber ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
-                                }`}
+                                className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${errors.phoneNumber ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
+                                    }`}
                             />
                             <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
                                 <Phone className="h-4 w-4" />
@@ -414,9 +410,8 @@ function BusinessEntityForm({
                             id="bus-optionId"
                             {...register("optionId")}
                             disabled={isLoadingOptions}
-                            className={`w-full pl-3.5 pr-9 py-2.5 border rounded-xl appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 bg-[#060810] text-white shadow-sm font-medium cursor-pointer transition-all text-xs sm:text-sm ${
-                                errors.optionId ? "border-red-500/80 focus:border-red-500" : "border-white/10"
-                            }`}
+                            className={`w-full pl-3.5 pr-9 py-2.5 border rounded-xl appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 bg-[#060810] text-white shadow-sm font-medium cursor-pointer transition-all text-xs sm:text-sm ${errors.optionId ? "border-red-500/80 focus:border-red-500" : "border-white/10"
+                                }`}
                         >
                             <option value="0" disabled hidden className="bg-[#0b0e1a] text-gray-400">
                                 {isLoadingOptions ? "Loading inquiry options..." : "Choose an inquiry option"}
@@ -671,9 +666,8 @@ function ProfessionalForm({
                             id="prof-name"
                             {...register("name")}
                             placeholder="John Doe"
-                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${
-                                errors.name ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
-                            }`}
+                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${errors.name ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
+                                }`}
                         />
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
                             <User className="h-4 w-4" />
@@ -697,9 +691,8 @@ function ProfessionalForm({
                             id="prof-email"
                             {...register("email")}
                             placeholder="john@example.com"
-                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${
-                                errors.email ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
-                            }`}
+                            className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${errors.email ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
+                                }`}
                         />
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
                             <Mail className="h-4 w-4" />
@@ -751,9 +744,8 @@ function ProfessionalForm({
                                 id="prof-phone"
                                 {...register("phoneNumber")}
                                 placeholder="9876543210"
-                                className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${
-                                    errors.phoneNumber ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
-                                }`}
+                                className={`w-full px-4 py-2.5 bg-[#060810] border rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-xs sm:text-sm ${errors.phoneNumber ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-blue-400"
+                                    }`}
                             />
                             <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
                                 <Phone className="h-4 w-4" />
@@ -777,9 +769,8 @@ function ProfessionalForm({
                             id="prof-optionId"
                             {...register("optionId")}
                             disabled={isLoadingOptions}
-                            className={`w-full pl-3.5 pr-9 py-2.5 border rounded-xl appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 bg-[#060810] text-white shadow-sm font-medium cursor-pointer transition-all text-xs sm:text-sm ${
-                                errors.optionId ? "border-red-500/80 focus:border-red-500" : "border-white/10"
-                            }`}
+                            className={`w-full pl-3.5 pr-9 py-2.5 border rounded-xl appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 bg-[#060810] text-white shadow-sm font-medium cursor-pointer transition-all text-xs sm:text-sm ${errors.optionId ? "border-red-500/80 focus:border-red-500" : "border-white/10"
+                                }`}
                         >
                             <option value="0" disabled hidden className="bg-[#0b0e1a] text-gray-400">
                                 {isLoadingOptions ? "Loading inquiry options..." : "Choose an inquiry option"}
@@ -918,6 +909,8 @@ export default function RegisterModal({
             window.addEventListener("keydown", handleKeyDown)
         } else {
             document.body.style.overflow = ""
+            setIsSubmittedSuccessfully(false)
+            setSuccessDetails(null)
         }
         return () => {
             document.body.style.overflow = ""
@@ -926,6 +919,7 @@ export default function RegisterModal({
     }, [isOpen, onClose])
 
     const handleSuccess = (details: InquirySuccessDetails) => {
+        console.log("details", details)
         setSuccessDetails(details)
         setIsSubmittedSuccessfully(true)
     }
@@ -982,11 +976,10 @@ export default function RegisterModal({
                                     <button
                                         type="button"
                                         onClick={() => setAccountType("business")}
-                                        className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none ${
-                                            accountType === "business"
-                                                ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/30"
-                                                : "text-gray-400 hover:text-white"
-                                        }`}
+                                        className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none ${accountType === "business"
+                                            ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/30"
+                                            : "text-gray-400 hover:text-white"
+                                            }`}
                                     >
                                         <Building2 className="h-3.5 w-3.5" />
                                         Business Entity
@@ -994,11 +987,10 @@ export default function RegisterModal({
                                     <button
                                         type="button"
                                         onClick={() => setAccountType("professional")}
-                                        className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none ${
-                                            accountType === "professional"
-                                                ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/30"
-                                                : "text-gray-400 hover:text-white"
-                                        }`}
+                                        className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none ${accountType === "professional"
+                                            ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/30"
+                                            : "text-gray-400 hover:text-white"
+                                            }`}
                                     >
                                         <Briefcase className="h-3.5 w-3.5" />
                                         Professionals
@@ -1074,9 +1066,9 @@ export default function RegisterModal({
 
                             <div className="pt-2 flex gap-3 max-w-xs mx-auto">
                                 <Button
+                                    type="button"
                                     onClick={handleReset}
-                                    variant="outline"
-                                    className="flex-1 rounded-xl py-2 text-xs font-semibold border-white/15 hover:bg-white/10 text-white transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                                    className="flex-1 rounded-xl py-2 text-xs font-semibold bg-white/5 hover:bg-white/15 border border-white/15 text-white hover:text-white transition-all cursor-pointer flex items-center justify-center gap-1.5"
                                 >
                                     <RotateCcw className="h-3.5 w-3.5" />
                                     New Inquiry
