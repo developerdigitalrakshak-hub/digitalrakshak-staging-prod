@@ -4,7 +4,7 @@ export default function BusinessVerticals() {
   return (
     <section className="py-20 lg:py-24 bg-slate-50 border-b border-slate-100">
       <div className="container mx-auto px-4 max-w-[80%]">
-        
+
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-widest bg-white border border-slate-200 px-3.5 py-1 rounded-full shadow-sm">
@@ -39,7 +39,7 @@ export default function BusinessVerticals() {
                 <Scale className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                <span>Governance, Risk, and Compliance Services (GRCS)</span>
+                <span>Governance, Risk, and Compliance</span>
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
                 Your shield against regulatory penalties and audit failures. We build compliance-first frameworks directly into your operations, making it easy to protect user data, stay aligned with evolving data privacy laws, and maintain strict risk oversight.

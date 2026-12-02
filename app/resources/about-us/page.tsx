@@ -36,7 +36,7 @@ export default function AboutUsPage() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#02050f] text-white pt-24 sm:pt-28 pb-16 overflow-hidden">
+    <div className="relative min-h-screen bg-[#02050f] text-white pt-20 sm:pt-24 pb-10 overflow-hidden">
       {/* ── AMBIENT BACKGROUND GLOWS ── */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none -z-10">
         <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px]" />
@@ -44,7 +44,7 @@ export default function AboutUsPage() {
       </div>
 
       {/* ── 1. HERO BANNER ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-12 lg:py-20 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-8 lg:py-12">
         <div className="max-w-[1240px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Content */}
@@ -182,7 +182,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* ── 2. WHO WE ARE (CORE IDENTITY) ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Text */}
@@ -248,9 +248,9 @@ export default function AboutUsPage() {
       </section>
 
       {/* ── 3. VISION & MISSION ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
-          <div className="text-center mb-14 max-w-2xl mx-auto">
+          <div className="text-center mb-8 sm:mb-10 max-w-2xl mx-auto">
             <span className="text-xs font-semibold text-blue-300 uppercase tracking-widest bg-blue-500/10 border border-blue-400/30 px-3.5 py-1.5 rounded-full shadow-sm">
               Focus &amp; Direction
             </span>
@@ -261,12 +261,14 @@ export default function AboutUsPage() {
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Vision Card */}
-            <div className="bg-[#070e20]/80 rounded-[24px] p-8 sm:p-10 border border-white/10 shadow-xl hover:border-blue-400/40 hover:shadow-[0_0_35px_rgba(59,130,246,0.15)] transition-all flex flex-col justify-between">
-              <div className="space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center shadow-inner">
-                  <Eye className="w-7 h-7" />
+            <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-9 border border-white/10 shadow-xl hover:border-blue-400/40 hover:shadow-[0_0_35px_rgba(59,130,246,0.15)] transition-all flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 shrink-0 rounded-2xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center shadow-inner">
+                    <Eye className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">Our Vision</h3>
                 </div>
-                <h3 className="text-2xl font-bold text-white">Our Vision</h3>
                 <p className="text-white/70 text-base leading-relaxed">
                   To be India’s most trusted digital verification ecosystem, empowering secure hiring, academic integrity, and financial services across the digital economy.
                 </p>
@@ -274,12 +276,14 @@ export default function AboutUsPage() {
             </div>
 
             {/* Mission Card */}
-            <div className="bg-[#070e20]/80 rounded-[24px] p-8 sm:p-10 border border-white/10 shadow-xl hover:border-indigo-400/40 hover:shadow-[0_0_35px_rgba(99,102,241,0.15)] transition-all flex flex-col justify-between">
-              <div className="space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shadow-inner">
-                  <Target className="w-7 h-7" />
+            <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-9 border border-white/10 shadow-xl hover:border-indigo-400/40 hover:shadow-[0_0_35px_rgba(99,102,241,0.15)] transition-all flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 shrink-0 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center shadow-inner">
+                    <Target className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">Our Mission</h3>
                 </div>
-                <h3 className="text-2xl font-bold text-white">Our Mission</h3>
                 <p className="text-white/70 text-base leading-relaxed">
                   To deliver real-time, compliant, and scalable digital identity and academic verifications for citizens and businesses using secure, global APIs.
                 </p>
@@ -290,9 +294,9 @@ export default function AboutUsPage() {
       </section>
 
       {/* ── 4. INTEGRATED ECOSYSTEM STACK ── */}
-      <section id="stack" className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section id="stack" className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs font-semibold text-blue-300 uppercase tracking-widest bg-blue-500/10 border border-blue-400/30 px-3.5 py-1.5 rounded-full shadow-sm">
               Ecosystem Architecture
             </span>
@@ -306,17 +310,17 @@ export default function AboutUsPage() {
 
           <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Trust Layer */}
-            <div className="bg-[#070e20]/80 rounded-[24px] p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all">
-              <div className="space-y-5">
-                <div className="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center">
-                  <Shield className="w-6 h-6" />
+            <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center">
+                    <Shield className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white leading-snug">Trust Layer</h3>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Trust Layer</h3>
-                  <p className="text-white/60 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                    Core verification tools to protect your business from fraud.
-                  </p>
-                </div>
+                <p className="text-white/60 text-xs sm:text-sm leading-relaxed">
+                  Core verification tools to protect your business from fraud.
+                </p>
                 <ul className="space-y-3 pt-3 border-t border-white/10 text-white/80 text-sm">
                   {["e-KYC & Identity Matching", "Background Verification (BGV)", "Financial Risk Intelligence"].map(
                     (item, idx) => (
@@ -331,17 +335,17 @@ export default function AboutUsPage() {
             </div>
 
             {/* Technology Layer */}
-            <div className="bg-[#070e20]/80 rounded-[24px] p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-indigo-400/50 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] transition-all">
-              <div className="space-y-5">
-                <div className="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
-                  <Monitor className="w-6 h-6" />
+            <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-indigo-400/50 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] transition-all">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
+                    <Monitor className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white leading-snug">Technology Layer</h3>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Technology Layer</h3>
-                  <p className="text-white/60 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                    Secure software and AI automation built for strict data environments.
-                  </p>
-                </div>
+                <p className="text-white/60 text-xs sm:text-sm leading-relaxed">
+                  Secure software and AI automation built for strict data environments.
+                </p>
                 <ul className="space-y-3 pt-3 border-t border-white/10 text-white/80 text-sm">
                   {["AI-Driven Business Solutions", "Enterprise Cybersecurity", "Custom Software Development"].map(
                     (item, idx) => (
@@ -356,17 +360,17 @@ export default function AboutUsPage() {
             </div>
 
             {/* Operations Layer */}
-            <div className="bg-[#070e20]/80 rounded-[24px] p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] transition-all">
-              <div className="space-y-5">
-                <div className="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 text-purple-300 flex items-center justify-center">
-                  <Settings className="w-6 h-6" />
+            <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg flex flex-col justify-between hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.2)] transition-all">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-purple-500/15 border border-purple-400/30 text-purple-300 flex items-center justify-center">
+                    <Settings className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white leading-snug">Operations Layer</h3>
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Operations Layer</h3>
-                  <p className="text-white/60 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                    Human capital and cross-border regulatory enablement.
-                  </p>
-                </div>
+                <p className="text-white/60 text-xs sm:text-sm leading-relaxed">
+                  Human capital and cross-border regulatory enablement.
+                </p>
                 <ul className="space-y-3 pt-3 border-t border-white/10 text-white/80 text-sm">
                   {["HR Excellence & Workforce Suite", "Regulatory Advisory & Compliance", "Global Trade Enablement"].map(
                     (item, idx) => (
@@ -384,9 +388,9 @@ export default function AboutUsPage() {
       </section>
 
       {/* ── 5. CORE VERTICALS ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs font-semibold text-blue-300 uppercase tracking-widest bg-blue-500/10 border border-blue-400/30 px-3.5 py-1.5 rounded-full shadow-sm">
               Core Verticals
             </span>
@@ -397,12 +401,14 @@ export default function AboutUsPage() {
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Vertical 1 */}
-            <div className="bg-[#070e20]/80 rounded-[24px] p-8 sm:p-10 border border-white/10 shadow-xl hover:border-blue-400/40 transition-all flex flex-col justify-between">
+            <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-9 border border-white/10 shadow-xl hover:border-blue-400/40 transition-all flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center">
-                  <Fingerprint className="w-7 h-7" />
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 shrink-0 rounded-2xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center">
+                    <Fingerprint className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">ID-Stack Verification Service</h3>
                 </div>
-                <h3 className="text-2xl font-bold text-white">ID-Stack Verification Service</h3>
                 <p className="text-white/70 text-sm sm:text-base leading-relaxed">
                   Our automated identity infrastructure. We provide high-throughput verification APIs that handle instant customer onboarding (KYC), corporate entity validation (KYB), and credential authentication at scale, ensuring you catch fraud right at the front door.
                 </p>
@@ -410,14 +416,16 @@ export default function AboutUsPage() {
             </div>
 
             {/* Vertical 2 */}
-            <div className="bg-[#070e20]/80 rounded-[24px] p-8 sm:p-10 border border-white/10 shadow-xl hover:border-indigo-400/40 transition-all flex flex-col justify-between">
+            <div className="bg-[#070e20]/80 rounded-[24px] p-7 sm:p-9 border border-white/10 shadow-xl hover:border-indigo-400/40 transition-all flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
-                  <Scale className="w-7 h-7" />
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 shrink-0 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
+                    <Scale className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                    Governance, Risk, and Compliance
+                  </h3>
                 </div>
-                <h3 className="text-2xl font-bold text-white">
-                  Governance, Risk, and Compliance Services (GRCS)
-                </h3>
                 <p className="text-white/70 text-sm sm:text-base leading-relaxed">
                   Your shield against regulatory penalties and audit failures. We build compliance-first frameworks directly into your operations, making it easy to protect user data, stay aligned with evolving data privacy laws, and maintain strict risk oversight.
                 </p>
@@ -428,9 +436,9 @@ export default function AboutUsPage() {
       </section>
 
       {/* ── 6. WHY ENTERPRISES TRUST DIGITALRAKSHAK ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs font-semibold text-blue-300 uppercase tracking-widest bg-blue-500/10 border border-blue-400/30 px-3.5 py-1.5 rounded-full shadow-sm">
               Enterprise Value
             </span>
@@ -441,33 +449,39 @@ export default function AboutUsPage() {
 
           <div className="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {/* Reason 1 */}
-            <div className="bg-[#070e20]/70 rounded-[22px] p-8 border border-white/10 space-y-4 hover:border-blue-400/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center">
-                <CheckSquare className="w-6 h-6" />
+            <div className="bg-[#070e20]/70 rounded-[22px] p-7 sm:p-8 border border-white/10 space-y-4 hover:border-blue-400/30 transition-all">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] flex items-center justify-center">
+                  <CheckSquare className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">Single-Source Accountability</h3>
               </div>
-              <h3 className="text-xl font-bold text-white">Single-Source Accountability</h3>
               <p className="text-white/70 text-sm sm:text-base leading-relaxed">
                 Stop chasing multiple vendors. We handle the tech, the security, and the compliance tracking under one roof.
               </p>
             </div>
 
             {/* Reason 2 */}
-            <div className="bg-[#070e20]/70 rounded-[22px] p-8 border border-white/10 space-y-4 hover:border-indigo-400/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
-                <Combine className="w-6 h-6" />
+            <div className="bg-[#070e20]/70 rounded-[22px] p-7 sm:p-8 border border-white/10 space-y-4 hover:border-indigo-400/30 transition-all">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
+                  <Combine className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">Unified Domain Architecture</h3>
               </div>
-              <h3 className="text-xl font-bold text-white">Unified Domain Architecture</h3>
               <p className="text-white/70 text-sm sm:text-base leading-relaxed">
                 Our systems are built to talk to each other seamlessly, removing data silos and reducing operational friction.
               </p>
             </div>
 
             {/* Reason 3 */}
-            <div className="bg-[#070e20]/70 rounded-[22px] p-8 border border-white/10 space-y-4 hover:border-purple-400/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 text-purple-300 flex items-center justify-center">
-                <Globe className="w-6 h-6" />
+            <div className="bg-[#070e20]/70 rounded-[22px] p-7 sm:p-8 border border-white/10 space-y-4 hover:border-purple-400/30 transition-all">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 shrink-0 rounded-xl bg-purple-500/15 border border-purple-400/30 text-purple-300 flex items-center justify-center">
+                  <Globe className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">Built for Global Expansion</h3>
               </div>
-              <h3 className="text-xl font-bold text-white">Built for Global Expansion</h3>
               <p className="text-white/70 text-sm sm:text-base leading-relaxed">
                 Whether you are verifying local talent or moving capital and operations across borders, our platform adapts to local and international frameworks alike.
               </p>
@@ -477,7 +491,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* ── 7. FINAL CTA & INDUSTRIES WE SERVE ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-16 sm:py-24">
+      <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto rounded-[32px] bg-gradient-to-r from-[#0d1c3e] via-[#091530] to-[#120f2e] border border-blue-500/30 p-8 sm:p-12 lg:p-16 shadow-[0_0_50px_rgba(22,119,255,0.25)] text-center relative overflow-hidden">
           <div className="relative z-10 max-w-3xl mx-auto space-y-8">
             <h2 className="text-white font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">

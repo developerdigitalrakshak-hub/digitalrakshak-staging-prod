@@ -52,6 +52,7 @@ import {
   MessageCircle,
   FileSignature,
   PersonStanding,
+  Home,
 } from "lucide-react"
 import { useAccessibility } from "@/components/accessibility/accessibility-provider"
 import { useRegisterModal } from "@/components/register-modal-provider"
@@ -712,7 +713,7 @@ export default function Bar() {
       href: "/",
       hasDropdown: false,
       dropDownMenu: [],
-      icon: null,
+      icon: Home,
       description: null,
     },
     {
@@ -1416,12 +1417,18 @@ export default function Bar() {
                   <Link
                     href={item.href}
                     onClick={() => handleMouseLeave()}
+                    aria-label={item.name}
+                    title={item.name === "Home" ? "Home" : undefined}
                     className={`font-medium transition-colors duration-200 tracking-normal whitespace-nowrap relative group rounded-full flex items-center py-1.5 px-2.5 2xl:px-3 text-[13.5px] 2xl:text-[14.5px] ${pathname === item.href
                       ? 'text-white'
                       : 'text-gray-300 hover:text-white hover:bg-white/[0.08]'
                       }`}
                   >
-                    <span>{displayServicesName[item.name] || item.name}</span>
+                    {item.name === "Home" && item.icon ? (
+                      <item.icon className="h-6 w-6" />
+                    ) : (
+                      <span>{displayServicesName[item.name] || item.name}</span>
+                    )}
                     <span
                       className={`absolute bottom-0 left-2.5 right-2.5 h-[1.5px] bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 transition-all duration-300 rounded-full ${pathname === item.href ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                         }`}
@@ -1491,16 +1498,36 @@ export default function Bar() {
             >
               Contact us
             </button>
+
+            {/* User Login Icon (placeholder for future login flow) */}
+            <button
+              type="button"
+              title="Login"
+              aria-label="User Login"
+              className="p-2 rounded-full text-gray-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-colors cursor-pointer"
+            >
+              <User className="h-4 w-4" />
+            </button>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="xl:hidden text-gray-200 hover:text-white p-2 rounded-xl transition-all duration-300 ease-out bg-white/10 border border-white/15 backdrop-blur-md"
-            aria-label="Toggle Navigation Menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile Actions: User Login Icon + Menu Toggle */}
+          <div className="flex items-center gap-2 xl:hidden">
+            <button
+              type="button"
+              title="Login"
+              aria-label="User Login"
+              className="sm:hidden text-gray-200 hover:text-white p-2 rounded-xl transition-all duration-300 ease-out bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md cursor-pointer"
+            >
+              <User className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-gray-200 hover:text-white p-2 rounded-xl transition-all duration-300 ease-out bg-white/10 border border-white/15 backdrop-blur-md"
+              aria-label="Toggle Navigation Menu"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 

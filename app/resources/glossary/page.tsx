@@ -86,7 +86,7 @@ export default function CareersPage() {
       : openings.filter((role) => role.department === selectedDept);
 
   return (
-    <div className="relative min-h-screen bg-[#02050f] text-white pt-24 sm:pt-28 pb-16 overflow-hidden">
+    <div className="relative min-h-screen bg-[#02050f] text-white pt-20 sm:pt-24 pb-10 overflow-hidden">
       {/* ── AMBIENT BACKGROUND GLOWS ── */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none -z-10">
         <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px]" />
@@ -94,7 +94,7 @@ export default function CareersPage() {
       </div>
 
       {/* ── 1. HERO BANNER ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-12 lg:py-20 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-8 lg:py-12">
         <div className="max-w-[1240px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Content */}
@@ -195,7 +195,7 @@ export default function CareersPage() {
       </section>
 
       {/* ── 2. OUR MISSION / CORE PURPOSE ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Narrative */}
@@ -265,9 +265,9 @@ export default function CareersPage() {
       </section>
 
       {/* ── 3. WORK CULTURE ── */}
-      <section className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1240px] mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs font-semibold text-blue-300 uppercase tracking-widest bg-blue-500/10 border border-blue-400/30 px-3.5 py-1.5 rounded-full shadow-sm">
               Our Environment
             </span>
@@ -312,12 +312,14 @@ export default function CareersPage() {
             ].map((point, idx) => (
               <div
                 key={idx}
-                className={`group bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg ${point.border} hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all`}
+                className={`group bg-[#070e20]/80 rounded-[24px] p-7 sm:p-8 border border-white/10 shadow-lg ${point.border} hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all space-y-4`}
               >
-                <div className={`w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-5 ${point.glow} group-hover:scale-110 transition-transform`}>
-                  <point.icon className="w-6 h-6" />
+                <div className="flex items-center gap-3.5">
+                  <div className={`w-11 h-11 shrink-0 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center ${point.glow} group-hover:scale-110 transition-transform`}>
+                    <point.icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-lg sm:text-xl text-white leading-snug">{point.title}</h3>
                 </div>
-                <h3 className="font-bold text-xl text-white mb-2">{point.title}</h3>
                 <p className="text-white/70 text-sm leading-relaxed">{point.desc}</p>
               </div>
             ))}
@@ -326,10 +328,10 @@ export default function CareersPage() {
       </section>
 
       {/* ── 4. CURRENT OPENINGS ── */}
-      <section id="openings" className="relative px-[5%] lg:px-[6%] py-16 sm:py-24 border-b border-white/[0.08]">
+      <section id="openings" className="relative px-[5%] lg:px-[6%] py-10 sm:py-12">
         <div className="max-w-[1100px] mx-auto">
           {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <span className="text-xs font-semibold text-blue-300 uppercase tracking-widest bg-blue-500/10 border border-blue-400/30 px-3.5 py-1.5 rounded-full shadow-sm">
               Apply Today
             </span>
@@ -342,7 +344,7 @@ export default function CareersPage() {
           </div>
 
           {/* Department Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
             {departments.map((dept) => (
               <button
                 key={dept}
@@ -359,7 +361,7 @@ export default function CareersPage() {
           </div>
 
           {/* Roles List */}
-          <div className="space-y-4 mb-16">
+          <div className="space-y-4 mb-10 sm:mb-12">
             {filteredOpenings.map((role, idx) => (
               <div
                 key={idx}
