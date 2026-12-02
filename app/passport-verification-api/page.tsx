@@ -139,7 +139,9 @@ function HeroSection() {
                             </div>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
                                 <a
-                                    href="#contact"
+                                    href="https://staging.digitalrakshak.io/apis/passport-verification"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
                                 >
                                     <span>Get API Access</span>
@@ -1102,14 +1104,18 @@ function ApiRequirementsSection() {
 
                         <div className="flex flex-wrap gap-4 mt-8 pt-4 border-t border-white/10">
                             <a
-                                href="#contact"
+                                href="https://staging.digitalrakshak.io/apis/passport-verification"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-sm px-6 py-2.5 rounded-[14px] transition-all flex items-center gap-2"
                             >
                                 <span>Get API Access</span>
                                 <ArrowRight className="w-4 h-4" />
                             </a>
                             <a
-                                href="#contact"
+                                href="https://staging.digitalrakshak.io/apis/passport-verification"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-2.5 rounded-[14px] border border-white/15 transition-all flex items-center gap-2"
                             >
                                 <span>View API Documentation</span>

@@ -137,13 +137,15 @@ function HeroSection() {
                                 Turn geographical coordinates into structured address information with DigitalRakshak&apos;s Reverse Geocode API. Submit latitude and longitude values through a simple API request and retrieve corresponding address details, including city, state, country, postal code and location coordinates. Integrate location-to-address conversion into your existing applications, mapping solutions and location-based business workflows.
                             </p>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <button
-                                    onClick={() => router.push('/register')}
+                                <a
+                                    href="https://staging.digitalrakshak.io/apis/reverse-geocode"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer"
                                 >
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </button>
+                                </a>
                                 <button
                                     onClick={() => router.push('/contact')}
                                     className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer"
@@ -976,19 +978,23 @@ function ApiRequirementsSection() {
                         </div>
 
                         <div className="pt-6 border-t border-white/10 flex flex-wrap gap-3">
-                            <button
-                                onClick={() => router.push('/register')}
+                            <a
+                                href="https://staging.digitalrakshak.io/apis/reverse-geocode"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
                             >
                                 <span>Get API Access</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                                onClick={() => router.push('/contact')}
-                                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl backdrop-blur-md transition-all cursor-pointer"
+                            </a>
+                            <a
+                                href="https://staging.digitalrakshak.io/apis/reverse-geocode"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl backdrop-blur-md transition-all cursor-pointer inline-flex items-center"
                             >
                                 View API Documentation
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
