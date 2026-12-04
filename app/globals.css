@@ -353,3 +353,54 @@ body.acc-big-cursor button,
 body.acc-big-cursor [role="button"] {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='%23000000' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='M3 3l7 18 3-7 7-3L3 3z'/%3E%3C/svg%3E") 0 0, auto !important;
 }
+
+/* Figma Component 1 Smart Animate Banner Loop (3.5s + 2.5s + 2.5s + 2.5s = 11s) */
+@keyframes figmaEllipse11 {
+  0%, 100% { left: -10.63%; top: 51.68%; }
+  31.82%    { left: 22.47%;  top: -12.50%; }
+  54.55%    { left: 37.79%;  top: 12.66%; }
+  77.27%    { left: -5.84%;  top: 18.03%; }
+}
+
+@keyframes figmaEllipse12 {
+  0%, 100% { left: 35.00%; top: 64.42%; }
+  31.82%    { left: -3.79%; top: 37.82%; }
+  54.55%    { left: -2.11%; top: 11.22%; }
+  77.27%    { left: 39.37%; top: 1.52%; }
+}
+
+@keyframes figmaEllipse13 {
+  0%, 100% { left: 80.95%; top: 32.69%; }
+  31.82%    { left: 53.68%; top: 71.39%; }
+  54.55%    { left: 70.58%; top: 71.23%; }
+  77.27%    { left: 9.47%;  top: 64.90%; }
+}
+
+@keyframes figmaEllipse14 {
+  0%, 100% { left: 65.21%; top: 68.03%; }
+  31.82%    { left: 67.89%; top: 52.16%; }
+  54.55%    { left: 28.05%; top: 61.54%; }
+  77.27%    { left: 56.53%; top: 64.90%; }
+}
+
+.animate-figma-ellipse-11 {
+  animation: figmaEllipse11 11s ease-out infinite;
+}
+.animate-figma-ellipse-12 {
+  animation: figmaEllipse12 11s ease-out infinite;
+}
+.animate-figma-ellipse-13 {
+  animation: figmaEllipse13 11s ease-out infinite;
+}
+.animate-figma-ellipse-14 {
+  animation: figmaEllipse14 11s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-figma-ellipse-11,
+  .animate-figma-ellipse-12,
+  .animate-figma-ellipse-13,
+  .animate-figma-ellipse-14 {
+    animation: none;
+  }
+}
