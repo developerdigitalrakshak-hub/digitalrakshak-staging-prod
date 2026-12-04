@@ -245,10 +245,10 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] flex flex-col items-center text-center">
-          <h1 className="max-w-[724px] font-black text-[34px] leading-[1.2] sm:text-[46px] sm:leading-[1.25] lg:text-[56px] lg:leading-[80px] tracking-normal text-white">
+          <h1 className="max-w-[1150px] font-black text-[34px] leading-[1.2] sm:text-[46px] sm:leading-[1.25] lg:text-[56px] lg:leading-[80px] tracking-normal text-white">
             Build the Infrastructure for Digital Trust.
           </h1>
-          <p className="mt-4 max-w-[596px] font-normal text-[15px] leading-[1.5] sm:text-[17px] lg:text-[18px] lg:leading-normal text-white/95">
+          <p className="mt-4 max-w-[1050px] font-normal text-[15px] leading-[1.5] sm:text-[17px] lg:text-[18px] lg:leading-normal text-white/95">
             Verification, compliance and technology solutions that help businesses establish trust, manage risk and operate with confidence.
           </p>
 
@@ -336,7 +336,7 @@ export default function HomePage() {
             <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px] text-white">
               A Technology Partner for Verification, Compliance and Business Operations.
             </h2>
-            <p className="max-w-[573px] font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
+            <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
               DigitalRakshak brings together digital verification, background screening, technology solutions and business operations to help organisations build trust and manage their business requirements.
             </p>
           </div>
@@ -346,11 +346,11 @@ export default function HomePage() {
 
       {/* ================= 3. OUR SOLUTIONS ================= */}
       <section id="solutions" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] py-10 sm:py-12 lg:py-14">
-        <div className="mx-auto flex max-w-[746px] flex-col items-center gap-[14px] text-center text-white">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-[14px] text-center text-white">
           <p className="font-medium text-[16px] sm:text-[18px] leading-[24px]">
             OUR SOLUTIONS
           </p>
-          <h2 className="max-w-[472px] font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
+          <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
             Solutions That Power Your Business.
           </h2>
           <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
@@ -396,14 +396,14 @@ export default function HomePage() {
           />
         </div>
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[64px]">
-        <div className="mx-auto flex max-w-[746px] flex-col items-center gap-[14px] text-center text-white">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-[14px] text-center text-white">
           <p className="font-medium text-[16px] sm:text-[18px] leading-[24px]">
             INDUSTRIES WE SERVE
           </p>
-          <h2 className="max-w-[508px] font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
+          <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
             Built Around the Needs of Your Industry.
           </h2>
-          <p className="max-w-[566px] font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
+          <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
             Digital verification, technology and business solutions for organisations across diverse industries.
           </p>
         </div>
@@ -495,14 +495,14 @@ export default function HomePage() {
 
       {/* ================= 5. HOW WE WORK ================= */}
       <section className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] py-10 sm:py-12 lg:py-14">
-        <div className="mx-auto flex max-w-[746px] flex-col items-center gap-[14px] text-center text-white">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-[14px] text-center text-white">
           <p className="font-medium text-[16px] sm:text-[18px] leading-[24px]">
             HOW WE WORK
           </p>
-          <h2 className="max-w-[680px] font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
+          <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
             From Business Requirements to Digital Integration.
           </h2>
-          <p className="max-w-[566px] font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
+          <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
             A structured approach to identifying requirements and connecting the right solutions.
           </p>
         </div>
@@ -571,7 +571,7 @@ export default function HomePage() {
             <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
               A Connected Approach to Digital Trust.
             </h2>
-            <p className="max-w-[513px] font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
+            <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
               Bringing verification, technology and business operations together through an integrated service architecture.
             </p>
           </div>
@@ -611,14 +611,14 @@ export default function HomePage() {
 
       {/* ================= 7. OUR PARTNERS & CERTIFICATIONS ================= */}
       <section className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px] py-10 sm:py-12 lg:py-14">
-        <div className="mx-auto flex max-w-[746px] flex-col items-center gap-[14px] text-center text-white">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-[14px] text-center text-white">
           <p className="font-medium text-[16px] sm:text-[18px] leading-[24px]">
             OUR PARTNERS
           </p>
-          <h2 className="max-w-[586px] font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
+          <h2 className="font-bold text-[30px] leading-[1.25] sm:text-[38px] sm:leading-[1.25] lg:text-[44px] lg:leading-[60px]">
             Building Connections Through Collaboration.
           </h2>
-          <p className="max-w-[654px] font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
+          <p className="font-medium text-[17px] leading-[1.5] sm:text-[20px] lg:text-[22px] lg:leading-[28px] text-white/90">
             Working with relevant technology and business partners to support our digital trust and technology ecosystem.
           </p>
         </div>
