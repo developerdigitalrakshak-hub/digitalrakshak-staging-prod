@@ -71,6 +71,7 @@ interface SubService {
   services: ServiceItem[]
   href?: string
   isNew?: boolean
+  method?: string
 }
 
 interface MainService {
@@ -123,7 +124,8 @@ export default function Bar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
-  const [selectedCategory, setSelectedCategory] = useState<string>("ID & e-KYC Data Stack")
+  // const [selectedCategory, setSelectedCategory] = useState<string>("ID & e-KYC Data Stack")
+  const [selectedCategory, setSelectedCategory] = useState<string>("Authentication")
   const [selectedInhouseCategory, setSelectedInhouseCategory] = useState<string>("HR Excellence Suite")
   const [selectedDigitalTransformationCategory, setSelectedDigitalTransformationCategory] = useState<string>("Digital Transformation")
 
@@ -140,7 +142,8 @@ export default function Bar() {
   const [mobileSelectedMainTab, setMobileSelectedMainTab] = useState<string>(
     pathname.startsWith('/resources') ? "Resources" : "Explore API"
   )
-  const [mobileSelectedCategory, setMobileSelectedCategory] = useState<string>("ID & e-KYC Data Stack")
+  // const [mobileSelectedCategory, setMobileSelectedCategory] = useState<string>("ID & e-KYC Data Stack")
+  const [mobileSelectedCategory, setMobileSelectedCategory] = useState<string>("Authentication")
   const [mobileExpandedSubServices, setMobileExpandedSubServices] = useState<Set<string>>(new Set())
 
   const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -203,7 +206,8 @@ export default function Bar() {
     }
     setActiveDropdown(itemName)
     if (itemName === "Services") {
-      setSelectedCategory("ID & e-KYC Data Stack")
+      // setSelectedCategory("ID & e-KYC Data Stack")
+      setSelectedCategory("Authentication")
     }
   }
 
@@ -243,6 +247,8 @@ export default function Bar() {
     "Digital Transformation (Dx)"
   ]
 
+  // === OLD SERVICES DATA (Uncomment to restore) ===
+  /*
   const servicesData: MainService[] = [
     {
       name: 'ID & e-KYC Data Stack',
@@ -462,6 +468,289 @@ export default function Bar() {
             { name: 'Fast Tag Verification', href: '/fastag-verification', description: 'FASTag verification' },
             { name: 'FASTTAG Last Location', description: 'FASTag location tracking' },
           ]
+        }
+      ]
+    },
+  ]
+  */
+
+  const servicesData: MainService[] = [
+    {
+      name: 'Authentication',
+      description: '',
+      icon: '🔐',
+      subservices: [
+        {
+          name: 'Generate Access Token',
+          method: 'POST',
+          href: '/apis/oauth-token',
+          description: 'Generates an OAuth 2.0 access token using client credentials and API secret for authenticating API requests.',
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'Mobile Verification',
+      description: '',
+      icon: '📱',
+      subservices: [
+        {
+          name: 'Mobile Silent Verification',
+          method: 'POST',
+          href: '/mobile-silent-verification-api',
+          description: 'Silent background KYC verification of mobile numbers using real-time telco network parameters without OTP.',
+          isNew: true,
+          services: []
+        },
+        {
+          name: 'Mobile Verification with OTP — Generate OTP',
+          method: 'POST',
+          href: '/mobile-verification-with-otp-api',
+          description: 'Generates and sends an OTP to the target mobile number for consent-based mobile verification flows.',
+          isNew: true,
+          services: []
+        },
+        {
+          name: 'MNRL Check',
+          method: 'POST',
+          href: '/mnrl-check-api',
+          description: 'Checks whether a phone number appears in the Mobile Number Revocation List (MNRL) and returns deactivation details.',
+          isNew: true,
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'Area Tracking',
+      description: '',
+      icon: '📍',
+      subservices: [
+        {
+          name: 'Geo Fencing',
+          method: 'POST',
+          href: '/geo-fencing',
+          description: 'Calculates location risk scores and patron verification attributes based on IP, country, and state parameters.',
+          services: []
+        },
+        {
+          name: 'Reverse Geocode',
+          method: 'POST',
+          href: '/reverse-geocode-api',
+          description: 'Converts geographic latitude and longitude coordinates into accurate physical street addresses.',
+          isNew: true,
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'KYC Verification',
+      description: '',
+      icon: '🪪',
+      subservices: [
+        {
+          name: 'KYC OCR Plus',
+          method: 'POST',
+          href: '/kyc-ocr-plus-api',
+          description: 'Extracts structured text data from identity document image URLs for automated KYC processing.',
+          isNew: true,
+          services: []
+        },
+        {
+          name: 'Passport Verification',
+          method: 'POST',
+          href: '/passport-verification-api',
+          description: 'Verifies passport details directly against official government registry records.',
+          isNew: true,
+          services: []
+        },
+        {
+          name: 'Voter ID Verification',
+          method: 'POST',
+          href: '/voter-id-verification',
+          description: 'Verifies an EPIC/Voter ID number and returns matching electoral roll record details.',
+          services: []
+        },
+        {
+          name: 'Driving Licence Verification',
+          method: 'POST',
+          href: '/driving-licence-verification',
+          description: 'Verifies a driving licence using licence number and date of birth with optional detailed records.',
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'Banking in Finance',
+      description: '',
+      icon: '🏦',
+      subservices: [
+        {
+          name: 'Bank Verification — Penny Drop',
+          method: 'POST',
+          href: '/bank-account-verification',
+          description: 'Initiates a dynamic bank account penny-drop transaction and returns a reference ID for verification.',
+          services: []
+        },
+        {
+          name: 'Bank Verification — Verify Amount',
+          method: 'POST',
+          href: '/bank-account-verification',
+          description: 'Verifies the exact credited penny amount using the reference ID returned from the penny-drop call.',
+          services: []
+        },
+        {
+          name: 'Experian Credit Bureau Report',
+          method: 'POST',
+          href: '/experian-credit-bureau',
+          description: 'Fetches a comprehensive credit bureau report using applicant details and verified user consent.',
+          services: []
+        },
+        {
+          name: 'IFSC Verification',
+          method: 'POST',
+          href: '/ifsc-check',
+          description: 'Validates an IFSC code and returns bank, branch, and payment-network availability details.',
+          services: []
+        },
+        {
+          name: 'Hybrid Bank Account Verification',
+          method: 'POST',
+          href: '/hybrid-bank-account-verification',
+          description: 'Verifies bank account activity and compares beneficiary name and mobile details where supported.',
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'Company Records',
+      description: '',
+      icon: '🏢',
+      subservices: [
+        {
+          name: 'Shop & Establishment Verification',
+          method: 'POST',
+          href: '/shop-establishment',
+          description: 'Verifies Shop & Establishment registration numbers against state database records.',
+          services: []
+        },
+        {
+          name: 'EPF UAN Validation',
+          method: 'POST',
+          href: '/uan-validation',
+          description: 'Fetches complete employee service records and employment history using the Universal Account Number (UAN).',
+          services: []
+        },
+        {
+          name: 'TAN Verification',
+          method: 'POST',
+          href: '/tan-verification',
+          description: 'Validates a Tax Deduction and Collection Account Number (TAN) and returns the associated company name.',
+          services: []
+        },
+        {
+          name: 'ROC Director Search by DIN',
+          method: 'POST',
+          href: '/roc-director-search',
+          description: 'Searches director information using a Director Identification Number (DIN), including company and LLP associations.',
+          services: []
+        },
+        {
+          name: 'Udyam Verification (Without OTP)',
+          method: 'POST',
+          href: '/msme-udyam-verification',
+          description: 'Fetches Udyam registration, enterprise profile, and PDF certificate without requiring an OTP.',
+          services: []
+        },
+        {
+          name: 'EPFO Basic Establishment Search',
+          method: 'POST',
+          href: '/epfo-establishment-search',
+          description: 'Fetches an establishment profile and recent monthly contribution summaries for an establishment ID.',
+          services: []
+        },
+        {
+          name: 'EPFO Employee Name Search',
+          method: 'POST',
+          href: '/apis/epfo-employee-name-search',
+          description: 'Searches EPFO establishment and payment records by establishment ID, employee name, and wage month.',
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'Tax Verification',
+      description: '',
+      icon: '🧾',
+      subservices: [
+        {
+          name: 'ITR Fetch',
+          method: 'POST',
+          href: '/itr-fetch',
+          description: 'Fetches available income-tax return data across multiple assessment years and ITR form structures.',
+          services: []
+        },
+        {
+          name: 'ITR Verification',
+          method: 'POST',
+          href: '/itr-verification',
+          description: 'Checks available ITR-V filing records for the provided PAN/account and requested year range.',
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'Due Diligence & Compliance',
+      description: '',
+      icon: '🛡️',
+      subservices: [
+        {
+          name: 'Negative Due Diligence (NDD)',
+          method: 'POST',
+          href: '/negative-due-diligence',
+          description: 'Screens configured due-diligence sources for adverse media, sanctions, regulatory, and risk matches.',
+          services: []
+        },
+        {
+          name: 'Advanced Forgery Detection',
+          method: 'POST',
+          href: '/document-forgery-detection',
+          description: 'Analyzes document images for web reuse, photocopy/screenshot artifacts, splicing, metadata, and text tampering.',
+          services: []
+        },
+        {
+          name: 'IP Quality Check',
+          method: 'POST',
+          href: '/ip-quality-check',
+          description: 'Returns IP reputation, geolocation, network details, proxy/VPN/Tor, bot, and fraud risk indicators.',
+          services: []
+        }
+      ]
+    },
+    {
+      name: 'Automobile Tracing',
+      description: '',
+      icon: '🚗',
+      subservices: [
+        {
+          name: 'Vehicle RC Authentication',
+          method: 'POST',
+          href: '/vehicle-rc-verification',
+          description: 'Fetches detailed registration certificate and vehicle specifications from a vehicle registration number.',
+          services: []
+        },
+        {
+          name: 'Vehicle Reverse RC Search',
+          method: 'POST',
+          href: '/vehicle-reverse-rc',
+          description: 'Searches for vehicle registration details using engine and chassis numbers.',
+          services: []
+        },
+        {
+          name: 'FASTag Verification',
+          method: 'POST',
+          href: '/fastag-verification',
+          description: 'Retrieves FASTag status and linked vehicle details using a vehicle registration number.',
+          services: []
         }
       ]
     },
@@ -829,9 +1118,9 @@ export default function Bar() {
       }
     }, [mobileSelectedMainTab])
 
+    {/* === OLD MOBILE SERVICES CONTENT (Uncomment to restore) ===
     return (
       <div className="flex flex-col h-full space-y-4">
-        {/* Category Selection Grid */}
         {currentData?.length > 1 && (
           <div className="bg-[#141824] border border-white/10 rounded-2xl p-3">
             <div className="grid grid-cols-2 gap-2">
@@ -853,7 +1142,6 @@ export default function Bar() {
           </div>
         )}
 
-        {/* Services Cards */}
         <div className="space-y-3">
           {currentData.map((mainService) => {
             if (mainService.name === activeCategory) {
@@ -940,6 +1228,163 @@ export default function Bar() {
                         {!isExpanded && subService.services.length > 0 && (
                           <div className="px-4 pb-3 text-[11px] text-gray-400 border-t border-white/5 pt-2">
                             {subService.services.length} service{subService.services.length > 1 ? 's' : ''} available • Tap to expand
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )
+            }
+            return null
+          })}
+        </div>
+      </div>
+    )
+    === */}
+
+    return (
+      <div className="flex flex-col h-full space-y-4">
+        {/* Category Selection Grid */}
+        {currentData?.length > 1 && (
+          <div className="bg-[#141824] border border-white/10 rounded-2xl p-3">
+            {mobileSelectedMainTab === "Explore API" && (
+              <div className="flex items-center justify-between px-1 pb-2.5 mb-2.5 border-b border-white/10">
+                <span className="text-[11px] font-bold text-[#76bbf8] uppercase tracking-wider">
+                  API Catalogue
+                </span>
+                <span className="text-[11px] font-semibold text-emerald-400">
+                  ({currentData.reduce((acc, cat) => acc + cat.subservices.length, 0)})
+                </span>
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-2">
+              {currentData.map((category) => {
+                const isSelected = activeCategory === category.name
+                return (
+                  <button
+                    key={category.name}
+                    onClick={() => setMobileSelectedCategory(category.name)}
+                    className={`p-2.5 sm:p-3 rounded-xl text-left transition-all duration-200 flex items-center justify-between gap-2 ${isSelected
+                      ? "bg-gradient-to-r from-blue-600/90 to-indigo-600/90 text-white shadow-lg border border-blue-400/50"
+                      : "bg-[#1c2234] text-gray-300 border border-white/10 hover:border-white/20"
+                      }`}
+                  >
+                    <span className="text-xs font-semibold leading-snug line-clamp-2">
+                      {category.name}
+                    </span>
+                    <span
+                      className={`shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${isSelected
+                        ? "bg-white/20 text-white"
+                        : "bg-white/[0.06] text-gray-400"
+                        }`}
+                    >
+                      {category.subservices.length}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Services / API Cards */}
+        <div className="space-y-2.5">
+          {currentData.map((mainService) => {
+            if (mainService.name === activeCategory) {
+              return (
+                <div key={mainService.name} className="space-y-2.5">
+                  <div className="flex items-center gap-2.5 px-1">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                      {mainService.name === "HR Excellence Suite" ? "Background Verification" : mainService.name}
+                    </h3>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/[0.06] text-gray-300 border border-white/10">
+                      {mainService.subservices.length} {mainService.subservices.length === 1 ? "API" : "APIs"}
+                    </span>
+                  </div>
+
+                  {mainService.subservices.map((subService) => {
+                    const hasNested = subService.services && subService.services.length > 0
+                    const isExpanded = mobileExpandedSubServices.has(subService.name)
+                    const displayServices = isExpanded ? subService.services : []
+
+                    if (!hasNested) {
+                      return (
+                        <Link
+                          key={subService.name}
+                          href={subService.href ?? '#'}
+                          onClick={() => setIsOpen(false)}
+                          className="block p-4 rounded-xl bg-[#131624]/95 active:bg-[#181c2d] border border-white/10 active:border-blue-400/50 transition-all"
+                        >
+                          <div className="flex items-start justify-between gap-2.5 mb-1.5">
+                            <h4 className="font-semibold text-white text-sm leading-snug">
+                              {subService.name}
+                            </h4>
+                            {subService.isNew && (
+                              <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-indigo-500/20 text-cyan-200 border border-cyan-400/40 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
+                                <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                                New
+                              </span>
+                            )}
+                          </div>
+                          {subService.description && (
+                            <p className="text-xs text-gray-400 leading-relaxed">
+                              {subService.description}
+                            </p>
+                          )}
+                        </Link>
+                      )
+                    }
+
+                    return (
+                      <div key={subService.name} className="bg-[#141824] rounded-2xl shadow-sm border border-white/10 overflow-hidden">
+                        <button
+                          onClick={() => toggleMobileSubServiceExpansion(subService.name)}
+                          className="w-full p-4 text-left flex items-center justify-between hover:bg-white/[0.04] transition-colors"
+                        >
+                          <div className="flex-1 min-w-0 pr-3">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h4 className="font-semibold text-white text-sm">{subService.name}</h4>
+                              {subService.isNew && (
+                                <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-indigo-500/20 text-cyan-200 border border-cyan-400/40 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                                  New
+                                </span>
+                              )}
+                            </div>
+                            {subService.description && (
+                              <p className="text-xs text-gray-400 mt-1 leading-snug">{subService.description}</p>
+                            )}
+                          </div>
+                          <div className={`p-1.5 rounded-full transition-colors shrink-0 ${isExpanded ? "bg-blue-500/20 text-[#76bbf8]" : "bg-white/10 text-gray-400"}`}>
+                            <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+                          </div>
+                        </button>
+
+                        {isExpanded && displayServices.length > 0 && (
+                          <div className="border-t border-white/10 bg-[#0f121d]/70">
+                            {displayServices.map((item, idx) => (
+                              <Link
+                                key={idx}
+                                href={item.href || "#"}
+                                onClick={() => setIsOpen(false)}
+                                className="flex items-center justify-between px-4 py-3 hover:bg-white/[0.06] transition-colors group border-b border-white/5 last:border-0"
+                              >
+                                <div className="flex-1 min-w-0 pr-2">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <div className="w-1.5 h-1.5 rounded-full bg-[#76bbf8]" />
+                                    <span className="text-xs sm:text-sm font-medium text-gray-200 group-hover:text-white">
+                                      {item.name}
+                                    </span>
+                                  </div>
+                                  {item.description && (
+                                    <p className="text-[11px] text-gray-400 mt-0.5 ml-3.5 leading-snug">{item.description}</p>
+                                  )}
+                                </div>
+                                <ChevronRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-[#76bbf8] group-hover:translate-x-0.5 transition-all shrink-0" />
+                              </Link>
+                            ))}
                           </div>
                         )}
                       </div>
@@ -1170,138 +1615,236 @@ export default function Bar() {
                               ))}
                             </div>
                           ) : item.name === "Services" ? (
-                            <div className="flex">
-                              {/* Left Sidebar - Service Categories */}
-                              <div className="w-56 sm:w-60 shrink-0 border-r border-white/10 p-3 sm:p-3.5 bg-white/[0.02]">
-                                <div className="pb-1">
-                                  <h3 className="text-[11px] font-bold text-[#76bbf8] uppercase tracking-wider mb-3 px-1">
-                                    Services
-                                  </h3>
-                                  <div className="space-y-1">
-                                    {servicesData.map((category) => (
-                                      <button
-                                        key={category.name}
-                                        onClick={() => setSelectedCategory(category.name)}
-                                        className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-2 group ${selectedCategory === category.name
-                                          ? "bg-blue-500/20 text-white border-l-2 border-[#76bbf8] shadow-[inset_0_0_12px_rgba(59,130,246,0.2)]"
-                                          : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
-                                          }`}
-                                      >
-                                        <span className="whitespace-normal break-words leading-snug">{category.name}</span>
-                                        <ChevronRight
-                                          className={`w-3.5 h-3.5 shrink-0 transition-transform ${selectedCategory === category.name
-                                            ? "text-[#76bbf8] translate-x-0.5"
-                                            : "text-gray-500 opacity-0 group-hover:opacity-100"
+                            <>
+                              {/* === OLD EXPLORE API POPUP UI (Uncomment to restore) ===
+                              <div className="flex">
+                                <div className="w-56 sm:w-60 shrink-0 border-r border-white/10 p-3 sm:p-3.5 bg-white/[0.02]">
+                                  <div className="pb-1">
+                                    <h3 className="text-[11px] font-bold text-[#76bbf8] uppercase tracking-wider mb-3 px-1">
+                                      Services
+                                    </h3>
+                                    <div className="space-y-1">
+                                      {servicesData.map((category) => (
+                                        <button
+                                          key={category.name}
+                                          onClick={() => setSelectedCategory(category.name)}
+                                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-2 group ${selectedCategory === category.name
+                                            ? "bg-blue-500/20 text-white border-l-2 border-[#76bbf8] shadow-[inset_0_0_12px_rgba(59,130,246,0.2)]"
+                                            : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
                                             }`}
-                                        />
-                                      </button>
-                                    ))}
+                                        >
+                                          <span className="whitespace-normal break-words leading-snug">{category.name}</span>
+                                          <ChevronRight
+                                            className={`w-3.5 h-3.5 shrink-0 transition-transform ${selectedCategory === category.name
+                                              ? "text-[#76bbf8] translate-x-0.5"
+                                              : "text-gray-500 opacity-0 group-hover:opacity-100"
+                                              }`}
+                                          />
+                                        </button>
+                                      ))}
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
 
-                              {/* Right Content - Service Products Grid */}
-                              <div className="flex-1 p-5 sm:p-6 max-h-[580px] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#2a3348_transparent]">
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                  {servicesData.map((mainService) => {
-                                    if (mainService.name === selectedCategory) {
-                                      return mainService.subservices.map((service, i) => (
-                                        <Link
-                                          key={service.name}
-                                          href={service.href ?? '#'}
-                                          className="cursor-pointer group relative p-4 rounded-xl bg-[#131624]/90 hover:bg-[#181c2d] border border-white/10 hover:border-blue-400/50 hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)] transition-all duration-300 min-h-[260px] flex flex-col justify-between"
-                                          onClick={() => handleMouseLeave()}
-                                        >
-                                          <div className="flex flex-col h-full" key={i}>
-                                            <div className="mb-3">
-                                              <div className="flex items-start gap-3 mb-2">
-                                                <div className="flex-shrink-0">
-                                                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] group-hover:scale-105 group-hover:bg-blue-500/25 transition-all">
-                                                    <Shield className="h-4 w-4" />
+                                <div className="flex-1 p-5 sm:p-6 max-h-[580px] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#2a3348_transparent]">
+                                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    {servicesData.map((mainService) => {
+                                      if (mainService.name === selectedCategory) {
+                                        return mainService.subservices.map((service, i) => (
+                                          <Link
+                                            key={service.name}
+                                            href={service.href ?? '#'}
+                                            className="cursor-pointer group relative p-4 rounded-xl bg-[#131624]/90 hover:bg-[#181c2d] border border-white/10 hover:border-blue-400/50 hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)] transition-all duration-300 min-h-[260px] flex flex-col justify-between"
+                                            onClick={() => handleMouseLeave()}
+                                          >
+                                            <div className="flex flex-col h-full" key={i}>
+                                              <div className="mb-3">
+                                                <div className="flex items-start gap-3 mb-2">
+                                                  <div className="flex-shrink-0">
+                                                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/15 border border-blue-400/30 text-[#76bbf8] group-hover:scale-105 group-hover:bg-blue-500/25 transition-all">
+                                                      <Shield className="h-4 w-4" />
+                                                    </div>
                                                   </div>
-                                                </div>
-                                                <div className="flex-1 min-w-0">
-                                                  <div className="flex items-center gap-2 flex-wrap">
-                                                    <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors leading-tight">
-                                                      {service.name}
-                                                    </h4>
-                                                    {service.isNew && (
-                                                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
-                                                        New
-                                                      </span>
-                                                    )}
+                                                  <div className="flex-1 min-w-0">
+                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                      <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors leading-tight">
+                                                        {service.name}
+                                                      </h4>
+                                                      {service.isNew && (
+                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                                                          New
+                                                        </span>
+                                                      )}
+                                                    </div>
                                                   </div>
                                                 </div>
                                               </div>
+
+                                              <div className="flex-grow">
+                                                <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors mb-3 leading-relaxed">
+                                                  {service.description}
+                                                </p>
+
+                                                {service.services && service.services.length > 0 && (
+                                                  <div className="space-y-1.5 mb-3">
+                                                    {(expandedCards.includes(service.name)
+                                                      ? service.services
+                                                      : service.services.slice(0, 4)
+                                                    ).map((subItem, idx) => (
+                                                      <div
+                                                        key={idx}
+                                                        onClick={(e) => {
+                                                          e.preventDefault()
+                                                          if (subItem.href) {
+                                                            router.push(`${subItem.href}`)
+                                                            handleMouseLeave()
+                                                          }
+                                                        }}
+                                                        className="flex items-start gap-2 text-xs text-gray-300 hover:text-white cursor-pointer group/subitem py-0.5"
+                                                      >
+                                                        <div className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] mt-1.5 flex-shrink-0 shadow-[0_0_6px_rgba(118,187,248,0.8)]" />
+                                                        <span className="line-clamp-1 flex items-center gap-1.5">
+                                                          {subItem.name}
+                                                          {subItem.isNew && (
+                                                            <span className="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-red-500/20 text-red-300 border border-red-500/30">
+                                                              New
+                                                            </span>
+                                                          )}
+                                                        </span>
+                                                      </div>
+                                                    ))}
+
+                                                    {service.services.length > 4 && (
+                                                      <button
+                                                        onClick={(e) => {
+                                                          e.preventDefault()
+                                                          e.stopPropagation()
+                                                          toggleCard(service.name)
+                                                        }}
+                                                        className="pl-3 text-xs font-semibold text-[#76bbf8] hover:text-blue-300 transition-colors pt-1"
+                                                      >
+                                                        {expandedCards.includes(service.name)
+                                                          ? "Show Less"
+                                                          : `+${service.services.length - 4} more services`}
+                                                      </button>
+                                                    )}
+                                                  </div>
+                                                )}
+                                              </div>
+
+                                              <div className="flex items-center justify-between pt-3 border-t border-white/10 group-hover:border-blue-400/30 transition-colors">
+                                                <span className="text-xs font-medium text-[#76bbf8] group-hover:text-blue-300">
+                                                  Learn more
+                                                </span>
+                                                <ArrowRight className="w-3.5 h-3.5 text-[#76bbf8] group-hover:text-blue-300 group-hover:translate-x-1 transition-transform" />
+                                              </div>
                                             </div>
-
-                                            <div className="flex-grow">
-                                              <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors mb-3 leading-relaxed">
-                                                {service.description}
-                                              </p>
-
-                                              {service.services && service.services.length > 0 && (
-                                                <div className="space-y-1.5 mb-3">
-                                                  {(expandedCards.includes(service.name)
-                                                    ? service.services
-                                                    : service.services.slice(0, 4)
-                                                  ).map((subItem, idx) => (
-                                                    <div
-                                                      key={idx}
-                                                      onClick={(e) => {
-                                                        e.preventDefault()
-                                                        if (subItem.href) {
-                                                          router.push(`${subItem.href}`)
-                                                          handleMouseLeave()
-                                                        }
-                                                      }}
-                                                      className="flex items-start gap-2 text-xs text-gray-300 hover:text-white cursor-pointer group/subitem py-0.5"
-                                                    >
-                                                      <div className="w-1.5 h-1.5 rounded-full bg-[#76bbf8] mt-1.5 flex-shrink-0 shadow-[0_0_6px_rgba(118,187,248,0.8)]" />
-                                                      <span className="line-clamp-1 flex items-center gap-1.5">
-                                                        {subItem.name}
-                                                        {subItem.isNew && (
-                                                          <span className="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-red-500/20 text-red-300 border border-red-500/30">
-                                                            New
-                                                          </span>
-                                                        )}
-                                                      </span>
-                                                    </div>
-                                                  ))}
-
-                                                  {service.services.length > 4 && (
-                                                    <button
-                                                      onClick={(e) => {
-                                                        e.preventDefault()
-                                                        e.stopPropagation()
-                                                        toggleCard(service.name)
-                                                      }}
-                                                      className="pl-3 text-xs font-semibold text-[#76bbf8] hover:text-blue-300 transition-colors pt-1"
-                                                    >
-                                                      {expandedCards.includes(service.name)
-                                                        ? "Show Less"
-                                                        : `+${service.services.length - 4} more services`}
-                                                    </button>
-                                                  )}
-                                                </div>
-                                              )}
-                                            </div>
-
-                                            <div className="flex items-center justify-between pt-3 border-t border-white/10 group-hover:border-blue-400/30 transition-colors">
-                                              <span className="text-xs font-medium text-[#76bbf8] group-hover:text-blue-300">
-                                                Learn more
-                                              </span>
-                                              <ArrowRight className="w-3.5 h-3.5 text-[#76bbf8] group-hover:text-blue-300 group-hover:translate-x-1 transition-transform" />
-                                            </div>
-                                          </div>
-                                        </Link>
-                                      ))
-                                    }
-                                    return null
-                                  })}
+                                          </Link>
+                                        ))
+                                      }
+                                      return null
+                                    })}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
+                              */}
+
+                              <div className="flex">
+                                {/* Left Sidebar - API Catalogue Categories */}
+                                <div className="w-60 sm:w-64 shrink-0 border-r border-white/10 p-3 sm:p-3.5 bg-white/[0.02]">
+                                  <div className="pb-1">
+                                    <div className="flex items-center justify-between mb-3 px-1">
+                                      <h3 className="text-[11px] font-bold text-[#76bbf8] uppercase tracking-wider">
+                                        API Catalogue
+                                      </h3>
+                                      <span className="text-[11px] font-semibold text-emerald-400">
+                                        ({servicesData.reduce((acc, cat) => acc + cat.subservices.length, 0)})
+                                      </span>
+                                    </div>
+                                    <div className="space-y-1">
+                                      {servicesData.map((category) => (
+                                        <button
+                                          key={category.name}
+                                          onClick={() => setSelectedCategory(category.name)}
+                                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-2 group ${selectedCategory === category.name
+                                            ? "bg-blue-500/20 text-white border-l-2 border-[#76bbf8] shadow-[inset_0_0_12px_rgba(59,130,246,0.2)]"
+                                            : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
+                                            }`}
+                                        >
+                                          <span className="whitespace-normal break-words leading-snug">{category.name}</span>
+                                          <div className="flex items-center gap-1.5 shrink-0">
+                                            <span
+                                              className={`text-[11px] font-semibold px-1.5 py-0.5 rounded-md transition-colors ${selectedCategory === category.name
+                                                ? "bg-[#76bbf8]/20 text-[#76bbf8]"
+                                                : "bg-white/[0.06] text-gray-400 group-hover:text-gray-200"
+                                                }`}
+                                            >
+                                              {category.subservices.length}
+                                            </span>
+                                            <ChevronRight
+                                              className={`w-3.5 h-3.5 transition-transform ${selectedCategory === category.name
+                                                ? "text-[#76bbf8] translate-x-0.5"
+                                                : "text-gray-500 opacity-0 group-hover:opacity-100"
+                                                }`}
+                                            />
+                                          </div>
+                                        </button>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                {/* Right Content - API Endpoint Cards Grid */}
+                                <div className="flex-1 p-5 sm:p-6 max-h-[540px] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#2a3348_transparent]">
+                                  {(() => {
+                                    const activeMain = servicesData.find((m) => m.name === selectedCategory)
+                                    if (!activeMain) return null
+                                    return (
+                                      <>
+                                        <div className="flex items-center pb-3.5 mb-4 border-b border-white/10">
+                                          <div className="flex items-center gap-2.5">
+                                            <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                                            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+                                              {activeMain.name}
+                                            </h4>
+                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/[0.06] text-gray-300 border border-white/10">
+                                              {activeMain.subservices.length} {activeMain.subservices.length === 1 ? "API" : "APIs"}
+                                            </span>
+                                          </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                          {activeMain.subservices.map((service) => (
+                                            <Link
+                                              key={service.name}
+                                              href={service.href ?? '#'}
+                                              className="cursor-pointer group relative p-4 rounded-xl bg-[#131624]/90 hover:bg-[#181c2d] border border-white/10 hover:border-blue-400/50 hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-300 min-h-[124px] flex flex-col justify-start"
+                                              onClick={() => handleMouseLeave()}
+                                            >
+                                              <div className="flex items-start justify-between gap-2.5 mb-2">
+                                                <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors leading-snug">
+                                                  {service.name}
+                                                </h4>
+                                                {service.isNew && (
+                                                  <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-indigo-500/20 text-cyan-200 border border-cyan-400/40 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                                                    New
+                                                  </span>
+                                                )}
+                                              </div>
+
+                                              <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors leading-relaxed line-clamp-3">
+                                                {service.description}
+                                              </p>
+                                            </Link>
+                                          ))}
+                                        </div>
+                                      </>
+                                    )
+                                  })()}
+                                </div>
+                              </div>
+                            </>
                           ) : item.name === "inhouseServices" ? (
                             <div className="p-4 sm:p-5">
                               {/* Top Header */}
