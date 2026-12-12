@@ -526,6 +526,18 @@ export default function Footer() {
                                         </Link>
                                     </li>
                                 </ul>
+                                <div className="mt-5 flex flex-wrap items-center gap-4">
+                                    <img
+                                        src="/images/home-figma/iso-27001.svg"
+                                        alt="ISO 27001 Information Security Certified"
+                                        className="h-14 sm:h-16 w-auto object-contain"
+                                    />
+                                    <img
+                                        src="/images/home-figma/aicpa-soc2.svg"
+                                        alt="AICPA SOC 2 Type II Certified"
+                                        className="h-14 sm:h-16 w-auto object-contain"
+                                    />
+                                </div>
                             </div>
                         </div>
 

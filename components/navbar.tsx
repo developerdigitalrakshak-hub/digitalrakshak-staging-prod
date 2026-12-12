@@ -126,7 +126,8 @@ export default function Bar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   // const [selectedCategory, setSelectedCategory] = useState<string>("ID & e-KYC Data Stack")
   const [selectedCategory, setSelectedCategory] = useState<string>("Authentication")
-  const [selectedInhouseCategory, setSelectedInhouseCategory] = useState<string>("HR Excellence Suite")
+  // const [selectedInhouseCategory, setSelectedInhouseCategory] = useState<string>("HR Excellence Suite")
+  const [selectedInhouseCategory, setSelectedInhouseCategory] = useState<string>("Employee Background Verification")
   const [selectedDigitalTransformationCategory, setSelectedDigitalTransformationCategory] = useState<string>("Digital Transformation")
 
   // Search popover state
@@ -756,6 +757,7 @@ export default function Bar() {
     },
   ]
 
+  /* === OLD INHOUSE SERVICES DATA (Uncomment to restore) ===
   const inHouseServicesData: InHouseService[] = [
     {
       name: 'HR Excellence Suite',
@@ -851,6 +853,158 @@ export default function Bar() {
           name: 'Police Verification (Gujarat)',
           href: '/police-verification-gujarat',
           description: 'Direct police clearance and official criminal background check across Gujarat.',
+          services: []
+        },
+      ]
+    },
+  ]
+  === */
+
+  const inHouseServicesData: InHouseService[] = [
+    {
+      name: 'Employee Background Verification',
+      isDisplay: false,
+      description: 'Core employee identity, address, and employment screening',
+      icon: '👥',
+      subservices: [
+        {
+          name: 'ID Verification',
+          href: '/identity-verification',
+          description: 'Instant government ID validation including Aadhaar, PAN, Voter ID, and Passport.',
+          services: []
+        },
+        {
+          name: 'Address Verification',
+          href: '/address-verification',
+          description: 'Comprehensive digital geolocation tagging and on-ground physical address verification.',
+          services: []
+        },
+        {
+          name: 'Employment Verification',
+          href: '/employment-history-verification',
+          description: 'Validating past work experience, tenure, company designation, and exit clearance.',
+          services: []
+        },
+      ]
+    },
+    {
+      name: 'Moonlighting & Dual Employment Screening',
+      isDisplay: false,
+      description: 'Detecting overlapping employment records',
+      icon: '🔍',
+      subservices: [
+        {
+          name: 'Moonlighting Check – UAN & Form 26AS',
+          href: '/moonlighting-itr-verification',
+          description: 'Detecting dual employment and overlapping EPFO UAN & Form 26AS records.',
+          services: []
+        },
+      ]
+    },
+    {
+      name: 'Income Tax Return (ITR) Verification',
+      isDisplay: false,
+      description: 'Income tax filing and financial compliance checks',
+      icon: '📄',
+      subservices: [
+        {
+          name: 'ITR Verification',
+          href: '/itr-verification',
+          description: 'Verifying income tax return filings, income history, and tax compliance records.',
+          services: []
+        },
+      ]
+    },
+    {
+      name: 'Credit History Verification',
+      isDisplay: false,
+      description: 'Credit bureau and financial risk screening',
+      icon: '💳',
+      subservices: [
+        {
+          name: 'Credit History Check',
+          href: '/credit-history-verification',
+          description: 'Comprehensive credit bureau score checks and financial risk assessment.',
+          services: []
+        },
+      ]
+    },
+    {
+      name: 'Live e-KYC Verification',
+      isDisplay: false,
+      description: 'Real-time biometric and liveness verification',
+      icon: '🛡️',
+      subservices: [
+        {
+          name: 'Live e-KYC',
+          href: '/live-ekyc-verification',
+          description: 'Real-time biometric validation, facial recognition, and liveness check for instant verification.',
+          services: []
+        },
+      ]
+    },
+    {
+      name: 'Education & Academic Verification',
+      isDisplay: false,
+      description: 'School board and university degree verification',
+      icon: '🎓',
+      subservices: [
+        {
+          name: '10th Standard Verification',
+          href: '',
+          description: 'Authenticating 10th board marksheets, roll numbers, and passing certificates.',
+          services: []
+        },
+        {
+          name: '12th Standard Verification',
+          href: '',
+          description: 'Verifying 12th senior secondary marksheets and recognized board records.',
+          services: []
+        },
+        {
+          name: 'Undergraduate (UG) Verification',
+          href: '',
+          description: 'Authenticating bachelor degree certificates, university transcripts, and graduation status.',
+          services: []
+        },
+        {
+          name: 'Postgraduate (PG) Verification',
+          href: '',
+          description: 'Verifying master degree credentials, postgraduate diplomas, and university records.',
+          services: []
+        },
+      ]
+    },
+    {
+      name: 'Social Media Screening',
+      isDisplay: false,
+      description: 'Public digital presence and reputational screening',
+      icon: '🌐',
+      subservices: [
+        {
+          name: 'Social Media Checks',
+          href: '',
+          description: 'Screening public social media profiles and digital footprint for reputational risk.',
+          services: []
+        },
+      ]
+    },
+    {
+      name: 'Court & Police Verification',
+      isDisplay: false,
+      description: 'Judicial and police clearance screening',
+      icon: '⚖️',
+      subservices: [
+        {
+          name: 'Court Record Checks',
+          href: '/court-record-checks',
+          description: 'Screening civil, criminal, and tribunal court records across judicial databases.',
+          services: []
+        },
+        {
+          name: 'Police Verification',
+          href: '/police-verification-gujarat',
+          description: 'Direct police clearance and official criminal background check.',
           services: []
         },
       ]
@@ -1248,10 +1402,10 @@ export default function Bar() {
         {/* Category Selection Grid */}
         {currentData?.length > 1 && (
           <div className="bg-[#141824] border border-white/10 rounded-2xl p-3">
-            {mobileSelectedMainTab === "Explore API" && (
+            {(mobileSelectedMainTab === "Explore API" || mobileSelectedMainTab === "HR Excellence Suite") && (
               <div className="flex items-center justify-between px-1 pb-2.5 mb-2.5 border-b border-white/10">
                 <span className="text-[11px] font-bold text-[#76bbf8] uppercase tracking-wider">
-                  API Catalogue
+                  {mobileSelectedMainTab === "Explore API" ? "API Catalogue" : "BGV Catalogue"}
                 </span>
                 <span className="text-[11px] font-semibold text-emerald-400">
                   ({currentData.reduce((acc, cat) => acc + cat.subservices.length, 0)})
@@ -1300,7 +1454,10 @@ export default function Bar() {
                       {mainService.name === "HR Excellence Suite" ? "Background Verification" : mainService.name}
                     </h3>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/[0.06] text-gray-300 border border-white/10">
-                      {mainService.subservices.length} {mainService.subservices.length === 1 ? "API" : "APIs"}
+                      {mainService.subservices.length}{" "}
+                      {mobileSelectedMainTab === "HR Excellence Suite"
+                        ? mainService.subservices.length === 1 ? "Service" : "Services"
+                        : mainService.subservices.length === 1 ? "API" : "APIs"}
                     </span>
                   </div>
 
@@ -1310,13 +1467,8 @@ export default function Bar() {
                     const displayServices = isExpanded ? subService.services : []
 
                     if (!hasNested) {
-                      return (
-                        <Link
-                          key={subService.name}
-                          href={subService.href ?? '#'}
-                          onClick={() => setIsOpen(false)}
-                          className="block p-4 rounded-xl bg-[#131624]/95 active:bg-[#181c2d] border border-white/10 active:border-blue-400/50 transition-all"
-                        >
+                      const cardContent = (
+                        <>
                           <div className="flex items-start justify-between gap-2.5 mb-1.5">
                             <h4 className="font-semibold text-white text-sm leading-snug">
                               {subService.name}
@@ -1333,6 +1485,28 @@ export default function Bar() {
                               {subService.description}
                             </p>
                           )}
+                        </>
+                      )
+
+                      if (!subService.href) {
+                        return (
+                          <div
+                            key={subService.name}
+                            className="block p-4 rounded-xl bg-[#131624]/95 border border-white/10 transition-all"
+                          >
+                            {cardContent}
+                          </div>
+                        )
+                      }
+
+                      return (
+                        <Link
+                          key={subService.name}
+                          href={subService.href}
+                          onClick={() => setIsOpen(false)}
+                          className="block p-4 rounded-xl bg-[#131624]/95 active:bg-[#181c2d] border border-white/10 active:border-blue-400/50 transition-all"
+                        >
+                          {cardContent}
                         </Link>
                       )
                     }
@@ -1566,8 +1740,8 @@ export default function Bar() {
                         className={
                           item.name === "Resources" || item.name === "Digital Trust"
                             ? "absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 w-84 sm:w-96 max-w-[90vw] animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto"
-                            : item.name === "inhouseServices"
-                              ? "fixed left-1/2 -translate-x-1/2 top-[64px] sm:top-[70px] z-50 animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto w-[94vw] max-w-[900px]"
+                            // : item.name === "inhouseServices"
+                            //   ? "fixed left-1/2 -translate-x-1/2 top-[64px] sm:top-[70px] z-50 animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto w-[94vw] max-w-[900px]"
                               : "fixed left-1/2 -translate-x-1/2 top-[64px] sm:top-[70px] z-50 animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto w-[94vw] max-w-[1150px]"
                         }
                         onMouseEnter={() => {
@@ -1846,8 +2020,10 @@ export default function Bar() {
                               </div>
                             </>
                           ) : item.name === "inhouseServices" ? (
+                            <>
+                              {/* === OLD BGV POPUP UI (Uncomment to restore) ===
                             <div className="p-4 sm:p-5">
-                              {/* Top Header */}
+                              -- Top Header --
                               <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10 px-1">
                                 <div className="flex items-center gap-2.5">
                                   <div className="w-2 h-2 rounded-full bg-[#76bbf8] shadow-[0_0_8px_#76bbf8]" />
@@ -1868,7 +2044,7 @@ export default function Bar() {
                                 </Link>
                               </div>
 
-                              {/* 5 Options Grid - Symmetrical & balanced without wasted space */}
+                              -- 5 Options Grid - Symmetrical & balanced without wasted space --
                               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                                 {inHouseServicesData.map((mainService) => {
                                   if (mainService.name === selectedInhouseCategory) {
@@ -1926,6 +2102,123 @@ export default function Bar() {
                                 })}
                               </div>
                             </div>
+                              === */}
+
+                              <div className="flex">
+                                {/* Left Sidebar - BGV Catalogue Segments */}
+                                <div className="w-72 sm:w-80 lg:w-[340px] shrink-0 border-r border-white/10 p-3 sm:p-3.5 bg-white/[0.02]">
+                                  <div className="pb-1">
+                                    <div className="flex items-center justify-between mb-3 px-1">
+                                      <h3 className="text-[11px] font-bold text-[#76bbf8] uppercase tracking-wider">
+                                        BGV Catalogue
+                                      </h3>
+                                      <span className="text-[11px] font-semibold text-emerald-400">
+                                        ({inHouseServicesData.reduce((acc, cat) => acc + cat.subservices.length, 0)})
+                                      </span>
+                                    </div>
+                                    <div className="space-y-1">
+                                      {inHouseServicesData.map((category) => (
+                                        <button
+                                          key={category.name}
+                                          onClick={() => setSelectedInhouseCategory(category.name)}
+                                          className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-between gap-2 group ${selectedInhouseCategory === category.name
+                                            ? "bg-blue-500/20 text-white border-l-2 border-[#76bbf8] shadow-[inset_0_0_12px_rgba(59,130,246,0.2)]"
+                                            : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
+                                            }`}
+                                        >
+                                          <span className="whitespace-normal break-words leading-snug">{category.name}</span>
+                                          <div className="flex items-center gap-1.5 shrink-0">
+                                            <span
+                                              className={`text-[11px] font-semibold px-1.5 py-0.5 rounded-md transition-colors ${selectedInhouseCategory === category.name
+                                                ? "bg-[#76bbf8]/20 text-[#76bbf8]"
+                                                : "bg-white/[0.06] text-gray-400 group-hover:text-gray-200"
+                                                }`}
+                                            >
+                                              {category.subservices.length}
+                                            </span>
+                                            <ChevronRight
+                                              className={`w-3.5 h-3.5 transition-transform ${selectedInhouseCategory === category.name
+                                                ? "text-[#76bbf8] translate-x-0.5"
+                                                : "text-gray-500 opacity-0 group-hover:opacity-100"
+                                                }`}
+                                            />
+                                          </div>
+                                        </button>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                {/* Right Content - BGV Service Cards Grid */}
+                                <div className="flex-1 p-5 sm:p-6 max-h-[540px] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#2a3348_transparent]">
+                                  {(() => {
+                                    const activeMain = inHouseServicesData.find((m) => m.name === selectedInhouseCategory)
+                                    if (!activeMain) return null
+                                    return (
+                                      <>
+                                        <div className="flex items-center pb-3.5 mb-4 border-b border-white/10">
+                                          <div className="flex items-center gap-2.5">
+                                            <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                                            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+                                              {activeMain.name}
+                                            </h4>
+                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/[0.06] text-gray-300 border border-white/10">
+                                              {activeMain.subservices.length} {activeMain.subservices.length === 1 ? "Service" : "Services"}
+                                            </span>
+                                          </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                          {activeMain.subservices.map((service) => {
+                                            const cardInner = (
+                                              <>
+                                                <div className="flex items-start justify-between gap-2.5 mb-2">
+                                                  <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors leading-snug">
+                                                    {service.name}
+                                                  </h4>
+                                                  {service.isNew && (
+                                                    <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-indigo-500/20 text-cyan-200 border border-cyan-400/40 shadow-[0_0_12px_rgba(56,189,248,0.22)]">
+                                                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                                                      New
+                                                    </span>
+                                                  )}
+                                                </div>
+
+                                                <p className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors leading-relaxed line-clamp-3">
+                                                  {service.description}
+                                                </p>
+                                              </>
+                                            )
+
+                                            if (!service.href) {
+                                              return (
+                                                <div
+                                                  key={service.name}
+                                                  className="group relative p-4 rounded-xl bg-[#131624]/90 hover:bg-[#181c2d] border border-white/10 hover:border-blue-400/50 hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-300 min-h-[124px] flex flex-col justify-start"
+                                                >
+                                                  {cardInner}
+                                                </div>
+                                              )
+                                            }
+
+                                            return (
+                                              <Link
+                                                key={service.name}
+                                                href={service.href}
+                                                className="cursor-pointer group relative p-4 rounded-xl bg-[#131624]/90 hover:bg-[#181c2d] border border-white/10 hover:border-blue-400/50 hover:shadow-[0_8px_25px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 transition-all duration-300 min-h-[124px] flex flex-col justify-start"
+                                                onClick={() => handleMouseLeave()}
+                                              >
+                                                {cardInner}
+                                              </Link>
+                                            )
+                                          })}
+                                        </div>
+                                      </>
+                                    )
+                                  })()}
+                                </div>
+                              </div>
+                            </>
                           ) : item.name === "Industries" ? (
                             <div className="p-6">
                               <div className="grid grid-cols-3 gap-4">
