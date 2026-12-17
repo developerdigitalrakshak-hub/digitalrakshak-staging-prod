@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import {
@@ -122,19 +123,13 @@ function HeroSection() {
                                 In today's digital ecosystem, your first layer of trust begins with confirming contact details are valid, owned by the user, and reachable.
                             </p>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <a
-                                    href="#contact"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get Started Securely</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="#contact"
-                                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                                >
+                                </button>
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                                     Book a Meeting
-                                </a>
+                                </button>
                             </div>
 
                             {/* Tag capabilities */}
@@ -465,12 +460,9 @@ function ConnectAPISection() {
 
                 {/* Centered Book a Demo CTA */}
                 <div className="mt-6 sm:mt-8 flex justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                    >
+                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
                         Book a Demo
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>

@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import {
@@ -68,7 +69,7 @@ const faqItems = [
     },
 ];
 
-/* ── 1. HERO SECTION (Identical visual design to gst-verification-api) ── */
+/* â”€â”€ 1. HERO SECTION (Identical visual design to gst-verification-api) â”€â”€ */
 function HeroSection() {
     return (
         <section className="relative min-h-0 lg:min-h-[100dvh] overflow-hidden px-[5%] lg:px-[6%] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-16">
@@ -111,19 +112,13 @@ function HeroSection() {
                                 Instantly verify Udyam Registration Numbers (URN), enterprise category (Micro, Small, Medium), legal business name, DIC jurisdiction, major activity (Manufacturing/Services), and MSME status without OTP authentication.
                             </p>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <a
-                                    href="#contact"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="#contact"
-                                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                                >
+                                </button>
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                                     Book a Meeting
-                                </a>
+                                </button>
                             </div>
 
                             {/* Tag capabilities */}
@@ -136,7 +131,7 @@ function HeroSection() {
                         </div>
                     </div>
 
-                    {/* Right – product screenshots (identical to gst-verification-api) */}
+                    {/* Right â€“ product screenshots (identical to gst-verification-api) */}
                     <div className="lg:col-span-7 relative flex justify-center lg:justify-end items-center w-full mt-4 lg:mt-0">
                         <div className="flex items-center gap-3 sm:gap-6 md:gap-8 w-full max-w-[650px] lg:max-w-none mx-auto">
                             {/* Main card - left */}
@@ -173,7 +168,7 @@ function HeroSection() {
     );
 }
 
-/* ── 2. FEATURE CARD (Identical to gst-verification-api) ── */
+/* â”€â”€ 2. FEATURE CARD (Identical to gst-verification-api) â”€â”€ */
 function FeatureCard({
     icon,
     title,
@@ -266,7 +261,7 @@ function WhatCanYouDoSection() {
     );
 }
 
-/* ── 3. VERIFICATION CARDS SECTION (Big blue border box identical to gst-verification-api) ── */
+/* â”€â”€ 3. VERIFICATION CARDS SECTION (Big blue border box identical to gst-verification-api) â”€â”€ */
 function VerificationCardsSection() {
     return (
         <section className="relative py-8 sm:py-12 px-[5%] lg:px-[6%]">
@@ -363,7 +358,7 @@ function VerificationCardsSection() {
     );
 }
 
-/* ── 4. CONNECT API SECTION (Identical dual-column layout to gst-verification-api) ── */
+/* â”€â”€ 4. CONNECT API SECTION (Identical dual-column layout to gst-verification-api) â”€â”€ */
 function ConnectAPISection() {
     const workflows = [
         {
@@ -471,19 +466,16 @@ function ConnectAPISection() {
 
                 {/* Centered Book a Demo CTA */}
                 <div className="mt-6 sm:mt-8 flex justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                    >
+                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
                         Book a Demo
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>
     );
 }
 
-/* ── 5. HOW IT WORKS (Identical interactive step-toggle to gst-verification-api) ── */
+/* â”€â”€ 5. HOW IT WORKS (Identical interactive step-toggle to gst-verification-api) â”€â”€ */
 function HowItWorksSection() {
     const [activeStep, setActiveStep] = useState<number | null>(1);
 
@@ -501,15 +493,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151]">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. 19-character official URN (e.g. UDYAM-MH-01-0012345)</span>
+                            <span>19-character official URN (e.g. UDYAM-MH-01-0012345)</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Enterprise Legal Business Name matching</span>
+                            <span>Enterprise Legal Business Name matching</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. Batch spreadsheet URN upload for vendor onboarding</span>
+                            <span>Batch spreadsheet URN upload for vendor onboarding</span>
                         </div>
                     </div>
                 </div>
@@ -542,15 +534,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151] font-medium">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. Micro, Small, or Medium classification audit</span>
+                            <span>Micro, Small, or Medium classification audit</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Major business activity (Manufacturing vs Services) confirmation</span>
+                            <span>Major business activity (Manufacturing vs Services) confirmation</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. 5-digit National Industry Classification (NIC) verification</span>
+                            <span>5-digit National Industry Classification (NIC) verification</span>
                         </div>
                     </div>
                 </div>
@@ -568,11 +560,11 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151] font-medium">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. Real-time active certificate status confirmation</span>
+                            <span>Real-time active certificate status confirmation</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Registered plant/unit address and DIC jurisdiction</span>
+                            <span>Registered plant/unit address and DIC jurisdiction</span>
                         </div>
                     </div>
                 </div>
@@ -654,7 +646,7 @@ function HowItWorksSection() {
     );
 }
 
-/* ── 6. WHY API SECTION (Identical visual design to gst-verification-api) ── */
+/* â”€â”€ 6. WHY API SECTION (Identical visual design to gst-verification-api) â”€â”€ */
 function WhyAPISection() {
     return (
         <section className="relative py-10 sm:py-14 px-[5%] lg:px-[6%]">
@@ -776,7 +768,7 @@ function WhyAPISection() {
     );
 }
 
-/* ── 7. KEY BENEFITS SECTION (6 cards with BenefitCardGlow identical to gst-verification-api) ── */
+/* â”€â”€ 7. KEY BENEFITS SECTION (6 cards with BenefitCardGlow identical to gst-verification-api) â”€â”€ */
 function BenefitCardGlow() {
     return (
         <svg
@@ -923,7 +915,7 @@ function KeyBenefitsSection() {
     );
 }
 
-/* ── 8. FAQ SECTION (Identical accordion to gst-verification-api) ── */
+/* â”€â”€ 8. FAQ SECTION (Identical accordion to gst-verification-api) â”€â”€ */
 function FAQSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -974,7 +966,7 @@ function FAQSection() {
     );
 }
 
-/* ── 9. CTA SECTION (Interactive enterprise 2-column form identical to gst-verification-api) ── */
+/* â”€â”€ 9. CTA SECTION (Interactive enterprise 2-column form identical to gst-verification-api) â”€â”€ */
 function CTASection() {
     const apiOptions = [
         "MSME / Udyam Verification API",
@@ -1186,7 +1178,7 @@ function CTASection() {
                                     <span className="text-white/60 text-xs ml-2 font-mono">POST /v1/msme/udyam-verification</span>
                                 </div>
                                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">
-                                    200 OK • 185ms
+                                    200 OK â€¢ 185ms
                                 </span>
                             </div>
 
@@ -1219,7 +1211,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            PAN-India MSME registry • Ministry of MSME portal sync • Sub-300ms SLA
+                            PAN-India MSME registry â€¢ Ministry of MSME portal sync â€¢ Sub-300ms SLA
                         </p>
                     </div>
                 </div>
@@ -1228,7 +1220,7 @@ function CTASection() {
     );
 }
 
-/* ── MAIN EXPORT (Exact 9 Sections Matching gst-verification-api 1:1) ── */
+/* â”€â”€ MAIN EXPORT (Exact 9 Sections Matching gst-verification-api 1:1) â”€â”€ */
 export default function MSMEUdyamVerificationPage() {
     const jsonLd = {
         "@context": "https://schema.org",

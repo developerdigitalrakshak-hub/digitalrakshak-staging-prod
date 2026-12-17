@@ -1,4 +1,5 @@
 'use client'
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from 'react'
 import { Card } from '@/components/ui/card'
@@ -117,14 +118,14 @@ export default function GSTINVerifyPage() {
             <Button
               size="lg"
               className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white text-lg h-14 px-8 rounded-full shadow-xl hover:shadow-primary/25 transition-all"
-              onClick={() => router.push('/register')}
+              onClick={() => openGlobalRegisterModal()}
             >
               Contact US
             </Button>
             <Button
               size="lg"
               className="border-2 border-blue-600 bg-transparent text-blue-600 hover:bg-blue-600 hover:text-white font-bold px-8 h-14 rounded-full text-lg transition-all"
-              onClick={() => router.push('/contact')}
+              onClick={() => openGlobalRegisterModal()}
             >
               Talk to an API Specialist
             </Button>
@@ -606,7 +607,7 @@ export default function GSTINVerifyPage() {
             <Button
               size="lg"
               className="bg-white text-blue-700 hover:bg-slate-100 font-extrabold text-lg h-14 px-8 rounded-full shadow-2xl transition-all"
-              onClick={() => router.push('/register')}
+              onClick={() => openGlobalRegisterModal()}
             >
               Get Started Now
               <ArrowRight className="w-5 h-5 ml-2" />
@@ -614,7 +615,7 @@ export default function GSTINVerifyPage() {
             <Button
               size="lg"
               className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-blue-700 font-bold px-8 h-14 rounded-full text-lg transition-all"
-              onClick={() => router.push('/contact')}
+              onClick={() => openGlobalRegisterModal()}
             >
               Talk to Sales
             </Button>

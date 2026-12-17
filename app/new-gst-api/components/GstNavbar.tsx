@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 export default function GstNavbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -96,16 +97,13 @@ export default function GstNavbar() {
 
           {/* Right: "Book Demo" Pill Button (aligned with content end on scroll) */}
           <div className="hidden sm:flex items-center">
-            <a
-              href="#contact"
-              className={`inline-flex items-center justify-center font-medium text-white transition-all duration-500 whitespace-nowrap hover:scale-[1.02] active:scale-[0.98] ${
+            <button type="button" onClick={() => openGlobalRegisterModal()} className={`inline-flex items-center justify-center font-medium text-white transition-all duration-500 whitespace-nowrap hover:scale-[1.02] active:scale-[0.98] ${
                 isScrolled
                   ? 'text-[13px] xl:text-[14px] bg-[#252836]/90 hover:bg-[#323648] backdrop-blur-xl border border-white/20 rounded-full px-5 py-1.5 sm:py-2 shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
                   : 'text-[14px] bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-full px-5 sm:px-6 py-2 shadow-sm'
-              }`}
-            >
+              }`}>
               Book Demo
-            </a>
+            </button>
           </div>
 
           {/* Mobile Menu Toggle Button */}
@@ -134,13 +132,11 @@ export default function GstNavbar() {
               </a>
             ))}
             <div className="pt-2.5 border-t border-white/10">
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
+              <button type="button" onClick={() => { setMobileMenuOpen(false); openGlobalRegisterModal() }}
                 className="flex items-center justify-center w-full px-5 py-2.5 text-[14px] font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full shadow-lg hover:brightness-110 transition-all"
               >
                 Book Demo
-              </a>
+              </button>
             </div>
           </div>
         </div>

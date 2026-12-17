@@ -1,4 +1,5 @@
 'use client'
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import React, { useState } from 'react'
 import Link from 'next/link'
@@ -301,19 +302,13 @@ export default function EStampAndESignPage() {
                 </p>
 
                 <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                  <a
-                    href="#contact"
-                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-7 sm:px-8 py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 group"
-                  >
+                  <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-7 sm:px-8 py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 group cursor-pointer">
                     <span>Get Started Free</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </a>
-                  <a
-                    href="#contact"
-                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-7 sm:px-8 py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                  >
+                  </button>
+                  <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-7 sm:px-8 py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                     Book Demo
-                  </a>
+                  </button>
                 </div>
 
                 {/* Capabilities bar */}
@@ -947,7 +942,7 @@ export default function EStampAndESignPage() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => router.push('/register')}
+                        onClick={() => openGlobalRegisterModal()}
                         className="sm:w-auto bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14.5px] py-3.5 px-6 rounded-[16px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center justify-center gap-2"
                       >
                         <Calendar className="w-4 h-4 text-blue-600" />

@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { openGlobalRegisterModal } from '@/components/register-modal-provider'
 import {
   Search,
   ShoppingCart,
@@ -79,20 +80,22 @@ export default function HeroSection() {
               {/* CTA Action Buttons matching Figma */}
               <div className="flex items-center gap-4 sm:gap-5 flex-wrap">
                 {/* Demo Button */}
-                <Link
-                  href="#contact"
-                  className="px-8 py-3.5 rounded-full bg-[#8fb6d9]/40 hover:bg-[#8fb6d9]/60 backdrop-blur-md text-white font-medium text-base border border-white/20 transition-all duration-200 shadow-[0_4px_20px_rgba(0,0,0,0.3)] min-w-[125px] text-center"
+                <button
+                  type="button"
+                  onClick={() => openGlobalRegisterModal()}
+                  className="px-8 py-3.5 rounded-full bg-[#8fb6d9]/40 hover:bg-[#8fb6d9]/60 backdrop-blur-md text-white font-medium text-base border border-white/20 transition-all duration-200 shadow-[0_4px_20px_rgba(0,0,0,0.3)] min-w-[125px] text-center cursor-pointer"
                 >
                   Demo
-                </Link>
+                </button>
 
                 {/* Get API Access Button */}
-                <Link
-                  href="#contact"
-                  className="px-8 py-3.5 rounded-full bg-white hover:bg-gray-100 text-gray-950 font-bold text-base transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.35)] min-w-[190px] text-center"
+                <button
+                  type="button"
+                  onClick={() => openGlobalRegisterModal()}
+                  className="px-8 py-3.5 rounded-full bg-white hover:bg-gray-100 text-gray-950 font-bold text-base transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.35)] min-w-[190px] text-center cursor-pointer"
                 >
                   Get API Access
-                </Link>
+                </button>
               </div>
             </div>
           </div>

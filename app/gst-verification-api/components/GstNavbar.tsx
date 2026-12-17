@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Menu, X, User } from 'lucide-react'
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 export default function GstNavbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -107,15 +108,12 @@ export default function GstNavbar() {
               <span>Login</span>
             </Link> */}
 
-            <a
-              href="#contact"
-              className={`inline-flex items-center justify-center font-medium text-white transition-all duration-500 whitespace-nowrap hover:scale-[1.02] active:scale-[0.98] ${isScrolled
+            <button type="button" onClick={() => openGlobalRegisterModal()} className={`inline-flex items-center justify-center font-medium text-white transition-all duration-500 whitespace-nowrap hover:scale-[1.02] active:scale-[0.98] ${isScrolled
                 ? 'text-[13px] xl:text-[14px] bg-[#252836]/90 hover:bg-[#323648] backdrop-blur-xl border border-white/20 rounded-full px-5 py-1.5 sm:py-2 shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
                 : 'text-[14px] bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 rounded-full px-5 sm:px-6 py-2 shadow-sm'
-                }`}
-            >
+                }`}>
               Book Demo
-            </a>
+            </button>
           </div>
 
           {/* Mobile Menu Toggle Button */}
@@ -152,13 +150,11 @@ export default function GstNavbar() {
                 <User className="w-4 h-4 text-white/80" />
                 <span>Account Login</span>
               </Link> */}
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
+              <button type="button" onClick={() => { setMobileMenuOpen(false); openGlobalRegisterModal() }}
                 className="flex items-center justify-center w-full px-5 py-2.5 text-[14px] font-semibold text-[#0a1e36] bg-[#B0DAFF] hover:bg-[#8acbfb] rounded-full shadow-lg transition-all"
               >
                 Book Demo
-              </a>
+              </button>
             </div>
           </div>
         </div>

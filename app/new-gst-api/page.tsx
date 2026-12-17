@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { BadgeCheck } from "lucide-react";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 const assetPathPrefix = "/assets";
 
@@ -389,12 +390,9 @@ function ConnectAPISection() {
             </p>
 
             {/* Book a Demo Button */}
-            <a
-              href="#contact"
-              className="w-full max-w-[440px] text-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] py-3.5 px-8 rounded-[18px] shadow-[0_4px_16px_rgba(0,0,0,0.3)] transition-all duration-200 hover:scale-[1.01] active:scale-[0.99]"
-            >
+            <button type="button" onClick={() => openGlobalRegisterModal()} className="w-full max-w-[440px] text-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] py-3.5 px-8 rounded-[18px] shadow-[0_4px_16px_rgba(0,0,0,0.3)] transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer">
               Book a Demo
-            </a>
+            </button>
           </div>
 
           {/* RIGHT COLUMN: Practical Business Workflows + 3 Lavender Glowing Cards */}

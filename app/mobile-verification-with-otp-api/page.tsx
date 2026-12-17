@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import {
@@ -120,21 +121,13 @@ function HeroSection() {
                                 </p>
                             </div>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <a
-                                    href="https://staging.digitalrakshak.io/apis/mobile-otp"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="#contact"
-                                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                                >
+                                </button>
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                                     Book a Meeting
-                                </a>
+                                </button>
                             </div>
 
                             {/* Service Highlights */}
@@ -627,12 +620,9 @@ function ConnectAPISection() {
 
                 {/* Centered Book a Demo CTA */}
                 <div className="mt-8 sm:mt-10 flex justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                    >
+                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
                         Book a Demo
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>
@@ -643,27 +633,27 @@ function ConnectAPISection() {
 function KeyBenefitsSection() {
     const benefits = [
         {
-            title: "1. OTP-Based Authentication",
+            title: "OTP-Based Authentication",
             desc: "Support mobile number verification through a one-time password process.",
         },
         {
-            title: "2. Simplify Customer Onboarding",
+            title: "Simplify Customer Onboarding",
             desc: "Incorporate mobile verification into digital registration and onboarding workflows.",
         },
         {
-            title: "3. API-Based Integration",
+            title: "API-Based Integration",
             desc: "Connect OTP generation capabilities with your existing business applications.",
         },
         {
-            title: "4. Reference-Based Tracking",
+            title: "Reference-Based Tracking",
             desc: "Receive a unique reference ID for identifying OTP generation requests.",
         },
         {
-            title: "5. Support Multiple Country Codes",
+            title: "Support Multiple Country Codes",
             desc: "Submit mobile numbers with the appropriate country code for OTP generation.",
         },
         {
-            title: "6. Automate Verification Workflows",
+            title: "Automate Verification Workflows",
             desc: "Reduce manual intervention by integrating OTP generation into your business processes.",
         },
     ];

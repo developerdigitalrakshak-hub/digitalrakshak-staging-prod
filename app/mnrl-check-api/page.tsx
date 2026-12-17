@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import Link from "next/link";
@@ -133,17 +134,12 @@ function HeroSection() {
                                 Integrate Mobile Number Revocation List (MNRL) checking into your business applications with DigitalRakshak&apos;s MNRL Check API. Submit mobile numbers through a structured API request and incorporate MNRL checking capabilities into your existing verification, customer onboarding and business workflows.
                             </p>
                             <div className="flex gap-3 sm:gap-4 mt-6 sm:mt-8 items-center flex-wrap">
-                                <a
-                                    href="https://staging.digitalrakshak.io/apis/mnrl-check"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
+                                </button>
                                 <button
-                                    onClick={() => router.push('/contact')}
+                                    onClick={() => openGlobalRegisterModal()}
                                     className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] backdrop-blur-md transition-all cursor-pointer"
                                 >
                                     Book a Meeting
@@ -990,15 +986,10 @@ function IntegrationRequirementsSection() {
                         </div>
 
                         <div className="pt-6 border-t border-white/10 flex flex-wrap gap-3">
-                            <a
-                                href="https://staging.digitalrakshak.io/apis/mnrl-check"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
-                            >
+                            <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
                                 <span>Get API Access</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
-                            </a>
+                            </button>
                             <a
                                 href="https://staging.digitalrakshak.io/apis/mnrl-check"
                                 target="_blank"
@@ -1088,14 +1079,14 @@ function CTASection() {
 
                     <div className="flex flex-wrap gap-4 justify-center">
                         <button
-                            onClick={() => router.push('/register')}
+                            onClick={() => openGlobalRegisterModal()}
                             className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-bold text-base px-8 py-3.5 rounded-full shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer"
                         >
                             <span>Get API Access</span>
                             <ArrowRight className="w-5 h-5" />
                         </button>
                         <button
-                            onClick={() => router.push('/contact')}
+                            onClick={() => openGlobalRegisterModal()}
                             className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-base px-8 py-3.5 rounded-full backdrop-blur-md transition-all cursor-pointer"
                         >
                             Book a Meeting

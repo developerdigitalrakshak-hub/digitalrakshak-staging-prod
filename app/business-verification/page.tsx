@@ -26,6 +26,7 @@ import {
 // import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 export default function BusinessVerificationPage() {
   // const headerRef = useRef<HeaderRef>(null)
@@ -50,9 +51,7 @@ export default function BusinessVerificationPage() {
             Verify Businesses with Confidence, Reduce Risk, and Enable Secure Onboarding. Validate business identities in real-time with DigitalRakshak.
           </p>
           <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white text-lg h-14 px-8 rounded-full shadow-xl hover:shadow-primary/25 transition-all"
-            onClick={() => {
-              router.push(`/register`)
-            }}
+            onClick={() => openGlobalRegisterModal()}
           >
             Contact US
           </Button>
@@ -372,9 +371,7 @@ export default function BusinessVerificationPage() {
                 Don’t let unverified businesses compromise your platform. Integrate DigitalRakshak’s Business Verification (KYB) solutions today.
               </p>
               <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold px-10 h-14 rounded-full text-lg shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-1"
-                onClick={() => {
-                  router.push(`/register`)
-                }}
+                onClick={() => openGlobalRegisterModal()}
               >
                 Contact US Today
               </Button>

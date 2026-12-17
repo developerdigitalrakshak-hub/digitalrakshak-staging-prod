@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import {
@@ -144,21 +145,13 @@ function HeroSection() {
                                 </p>
                             </div>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <a
-                                    href="https://staging.digitalrakshak.io/apis/kyc-ocr"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="#contact"
-                                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                                >
+                                </button>
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                                     Book a Meeting
-                                </a>
+                                </button>
                             </div>
 
                             {/* Service Highlights */}
@@ -503,12 +496,9 @@ function ConnectAPISection() {
 
                 {/* Centered CTA */}
                 <div className="mt-10 sm:mt-12 flex justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                    >
+                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
                         Book a Demo
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>
@@ -704,27 +694,27 @@ function HowItWorksSection() {
 function KeyBenefitsSection() {
     const benefits = [
         {
-            title: "1. API-Based Document Extraction",
+            title: "API-Based Document Extraction",
             desc: "Submit document image URLs and initiate extraction seamlessly via standard API calls without human intervention.",
         },
         {
-            title: "2. Structured Information Retrieval",
+            title: "Structured Information Retrieval",
             desc: "Retrieve neatly organized Aadhaar attributes, split-address objects, and demographic information ready for your database.",
         },
         {
-            title: "3. Reduced Manual Data Entry",
+            title: "Reduced Manual Data Entry",
             desc: "Eliminate repetitive manual document reading and typing, significantly decreasing onboarding turnaround times and errors.",
         },
         {
-            title: "4. Simplified Integration",
+            title: "Simplified Integration",
             desc: "Incorporate KYC document extraction directly into your existing web, mobile, onboarding, or CRM applications.",
         },
         {
-            title: "5. Developer-Friendly API",
+            title: "Developer-Friendly API",
             desc: "Built with standard HTTP POST, JSON request/response formats, clear error definitions, and available sandbox environments.",
         },
         {
-            title: "6. Request-Level Traceability",
+            title: "Request-Level Traceability",
             desc: "Track every API call with dedicated requestId fields, extraction action identifiers, and processing timestamps.",
         },
     ];
@@ -1069,15 +1059,10 @@ function ApiRequirementsSection() {
                         </div>
 
                         <div className="flex flex-wrap gap-4 mt-6 pt-4 border-t border-white/10">
-                            <a
-                                href="https://staging.digitalrakshak.io/apis/kyc-ocr"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-sm px-6 py-2.5 rounded-[14px] transition-all flex items-center gap-2"
-                            >
+                            <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-sm px-6 py-2.5 rounded-[14px] transition-all flex items-center gap-2 cursor-pointer">
                                 <span>Get API Access</span>
                                 <ArrowRight className="w-4 h-4" />
-                            </a>
+                            </button>
                             <a
                                 href="https://staging.digitalrakshak.io/apis/kyc-ocr"
                                 target="_blank"

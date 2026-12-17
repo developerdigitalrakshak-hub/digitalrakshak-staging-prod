@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import {
@@ -126,21 +127,13 @@ function HeroSection() {
                                 </p>
                             </div>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <a
-                                    href="https://staging.digitalrakshak.io/apis/mobile-silent"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="#contact"
-                                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                                >
+                                </button>
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                                     Book a Meeting
-                                </a>
+                                </button>
                             </div>
 
                             {/* Service Highlights */}
@@ -363,22 +356,14 @@ function CapabilitiesTableSection() {
                         </div>
 
                         <div className="flex flex-wrap gap-4 mt-8 pt-4 border-t border-white/10">
-                            <a
-                                href="https://staging.digitalrakshak.io/apis/mobile-silent"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-sm px-6 py-2.5 rounded-[14px] transition-all flex items-center gap-2"
-                            >
+                            <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-sm px-6 py-2.5 rounded-[14px] transition-all flex items-center gap-2 cursor-pointer">
                                 <span>Get API Access</span>
                                 <ArrowRight className="w-4 h-4" />
-                            </a>
-                            <a
-                                href="#contact"
-                                className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-2.5 rounded-[14px] border border-white/15 transition-all flex items-center gap-2"
-                            >
+                            </button>
+                            <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-2.5 rounded-[14px] border border-white/15 transition-all flex items-center gap-2 cursor-pointer">
                                 <span>Book a Meeting</span>
                                 <ExternalLink className="w-4 h-4 text-white/70" />
-                            </a>
+                            </button>
                         </div>
                     </div>
 
@@ -513,12 +498,9 @@ function ConnectAPISection() {
 
                 {/* Centered Book a Demo CTA */}
                 <div className="mt-8 sm:mt-10 flex justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                    >
+                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
                         Book a Demo
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>
@@ -684,27 +666,27 @@ function HowItWorksSection() {
 function KeyBenefitsSection() {
     const benefits = [
         {
-            title: "1. No OTP-Based Verification Flow",
+            title: "No OTP-Based Verification Flow",
             desc: "Verify mobile numbers without requiring users to manually enter an OTP.",
         },
         {
-            title: "2. Access Multiple Subscriber Details",
+            title: "Access Multiple Subscriber Details",
             desc: "Retrieve customer, connection, operator and network information through one API.",
         },
         {
-            title: "3. Simplify Customer Onboarding",
+            title: "Simplify Customer Onboarding",
             desc: "Incorporate mobile verification into existing customer onboarding workflows.",
         },
         {
-            title: "4. API-Based Integration",
+            title: "API-Based Integration",
             desc: "Connect verification capabilities with your existing business applications and platforms.",
         },
         {
-            title: "5. Support Business Verification Workflows",
+            title: "Support Business Verification Workflows",
             desc: "Use mobile verification information across relevant KYC, onboarding and customer verification processes.",
         },
         {
-            title: "6. Faster Verification Process",
+            title: "Faster Verification Process",
             desc: "Access available mobile subscriber information through an API-driven process.",
         },
     ];

@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import {
@@ -72,7 +73,7 @@ const faqItems = [
     },
 ];
 
-/* ── 1. HERO SECTION (Identical visual design to gst-verification-api) ── */
+/* â”€â”€ 1. HERO SECTION (Identical visual design to gst-verification-api) â”€â”€ */
 function HeroSection() {
     return (
         <section className="relative min-h-0 lg:min-h-[100dvh] overflow-hidden px-[5%] lg:px-[6%] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-16">
@@ -115,19 +116,13 @@ function HeroSection() {
                                 In logistics fleet operations, vehicle financing, smart parking systems, and secondhand automobile sales, verifying FASTag account active status, issuing bank, and blacklist flags is vital for seamless toll operations and fraud prevention. DigitalRakshak&apos;s FASTag Verification API connects directly to National Payments Corporation of India (NPCI) and National Electronic Toll Collection (NETC) gateways in real time, validating Tag IDs, vehicle registration number (VRN) matches, and account status.
                             </p>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <a
-                                    href="#contact"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="#contact"
-                                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                                >
+                                </button>
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                                     Book a Meeting
-                                </a>
+                                </button>
                             </div>
 
                             {/* Tag capabilities */}
@@ -140,7 +135,7 @@ function HeroSection() {
                         </div>
                     </div>
 
-                    {/* Right – product screenshots */}
+                    {/* Right â€“ product screenshots */}
                     <div className="lg:col-span-7 relative flex justify-center lg:justify-end items-center w-full mt-4 lg:mt-0">
                         <div className="flex items-center gap-3 sm:gap-6 md:gap-8 w-full max-w-[650px] lg:max-w-none mx-auto">
                             {/* Main card - left */}
@@ -182,7 +177,7 @@ function HeroSection() {
     );
 }
 
-/* ── 2. WHAT CAN YOU DO SECTION ── */
+/* â”€â”€ 2. WHAT CAN YOU DO SECTION â”€â”€ */
 function FeatureCard({
     icon,
     title,
@@ -275,7 +270,7 @@ function WhatCanYouDoSection() {
     );
 }
 
-/* ── 3. VERIFICATION CARDS SECTION (Big blue border box) ── */
+/* â”€â”€ 3. VERIFICATION CARDS SECTION (Big blue border box) â”€â”€ */
 function VerificationCardsSection() {
     return (
         <section className="relative py-8 sm:py-12 px-[5%] lg:px-[6%]">
@@ -372,7 +367,7 @@ function VerificationCardsSection() {
     );
 }
 
-/* ── 4. CONNECT API SECTION (Redesigned Modern Dark Glass Theme) ── */
+/* â”€â”€ 4. CONNECT API SECTION (Redesigned Modern Dark Glass Theme) â”€â”€ */
 function ConnectAPISection() {
     const integrations = [
         {
@@ -606,19 +601,16 @@ function ConnectAPISection() {
 
                 {/* Centered Book a Demo CTA */}
                 <div className="flex justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                    >
+                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
                         Book a Demo
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>
     );
 }
 
-/* ── 5. HOW IT WORKS (Interactive step-toggle) ── */
+/* â”€â”€ 5. HOW IT WORKS (Interactive step-toggle) â”€â”€ */
 function HowItWorksSection() {
     const [activeStep, setActiveStep] = useState<number | null>(1);
 
@@ -636,15 +628,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151]">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. Vehicle Registration Number (VRN) - Private or Commercial</span>
+                            <span>Vehicle Registration Number (VRN) - Private or Commercial</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. 24-character hex or alphanumeric FASTag Tag ID</span>
+                            <span>24-character hex or alphanumeric FASTag Tag ID</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. Real-time REST API call or high-throughput batch auditing</span>
+                            <span>Real-time REST API call or high-throughput batch auditing</span>
                         </div>
                     </div>
                 </div>
@@ -662,15 +654,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151] font-medium">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. Direct connectivity to NPCI central NETC switch</span>
+                            <span>Direct connectivity to NPCI central NETC switch</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Real-time bank issuer registry status synchronization</span>
+                            <span>Real-time bank issuer registry status synchronization</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. Nationwide coverage across all 30+ authorized tag issuer banks</span>
+                            <span>Nationwide coverage across all 30+ authorized tag issuer banks</span>
                         </div>
                     </div>
                 </div>
@@ -688,15 +680,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151] font-medium">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. Verify active status, low balance alert, and hotlist flag</span>
+                            <span>Verify active status, low balance alert, and hotlist flag</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Cross-match Vehicle Registration Number against Tag ID</span>
+                            <span>Cross-match Vehicle Registration Number against Tag ID</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. Identify issuing bank (HDFC, ICICI, SBI, Axis, Paytm, etc.)</span>
+                            <span>Identify issuing bank (HDFC, ICICI, SBI, Axis, Paytm, etc.)</span>
                         </div>
                     </div>
                 </div>
@@ -714,15 +706,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151] font-medium">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. Clean JSON schema ready for fleet operations &amp; toll barrier clearance</span>
+                            <span>Clean JSON schema ready for fleet operations &amp; toll barrier clearance</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Cryptographically signed audit trail for legal &amp; toll logs</span>
+                            <span>Cryptographically signed audit trail for legal &amp; toll logs</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. Instant algorithmic approval for fleet passage &amp; reimbursement</span>
+                            <span>Instant algorithmic approval for fleet passage &amp; reimbursement</span>
                         </div>
                     </div>
                 </div>
@@ -807,7 +799,7 @@ function HowItWorksSection() {
     );
 }
 
-/* ── 6. WHY API SECTION ── */
+/* â”€â”€ 6. WHY API SECTION â”€â”€ */
 function WhyAPISection() {
     return (
         <section className="relative py-10 sm:py-14 px-[5%] lg:px-[6%]">
@@ -934,7 +926,7 @@ function WhyAPISection() {
     );
 }
 
-/* ── 7. KEY BENEFITS SECTION ── */
+/* â”€â”€ 7. KEY BENEFITS SECTION â”€â”€ */
 function BenefitCardGlow() {
     return (
         <svg
@@ -1081,7 +1073,7 @@ function KeyBenefitsSection() {
     );
 }
 
-/* ── 8. FAQ SECTION ── */
+/* â”€â”€ 8. FAQ SECTION â”€â”€ */
 function FAQSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -1132,7 +1124,7 @@ function FAQSection() {
     );
 }
 
-/* ── 9. CTA SECTION ── */
+/* â”€â”€ 9. CTA SECTION â”€â”€ */
 function CTASection() {
     const apiOptions = [
         "FASTag Verification API",
@@ -1344,7 +1336,7 @@ function CTASection() {
                                     <span className="text-white/60 text-xs ml-2 font-mono">POST /v1/transport/fastag-verification</span>
                                 </div>
                                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">
-                                    200 OK • 160ms
+                                    200 OK â€¢ 160ms
                                 </span>
                             </div>
 
@@ -1376,7 +1368,7 @@ function CTASection() {
     );
 }
 
-/* ── MAIN COMPONENT EXPORT ── */
+/* â”€â”€ MAIN COMPONENT EXPORT â”€â”€ */
 export default function FASTagVerificationPage() {
     return (
         <div className="min-h-screen bg-black text-white selection:bg-[#B0DAFF] selection:text-[#081a2e]">

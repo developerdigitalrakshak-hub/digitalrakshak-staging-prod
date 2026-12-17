@@ -1,4 +1,5 @@
 "use client";
+import { openGlobalRegisterModal } from "@/components/register-modal-provider"
 
 import { useState } from "react";
 import {
@@ -42,7 +43,7 @@ const faqItems = [
     },
     {
         q: "2. Does this service track employees 24/7? How is candidate privacy protected?",
-        a: "Absolutely not. DigitalRakshak strictly respects user privacy and complies with data protection frameworks. The geo-fencing location check is entirely event-driven or shift-bound. Location data is only requested and processed during designated parameters—such as at the exact moment of a background check submission, or exclusively during active shift login hours. Continuous 24/7 tracking is never performed.",
+        a: "Absolutely not. DigitalRakshak strictly respects user privacy and complies with data protection frameworks. The geo-fencing location check is entirely event-driven or shift-bound. Location data is only requested and processed during designated parametersâ€”such as at the exact moment of a background check submission, or exclusively during active shift login hours. Continuous 24/7 tracking is never performed.",
     },
     {
         q: "3. How does candidate consent work for geo-fenced verification?",
@@ -62,7 +63,7 @@ const faqItems = [
     },
 ];
 
-/* ── 1. HERO SECTION (Identical visual design to gst-verification-api) ── */
+/* â”€â”€ 1. HERO SECTION (Identical visual design to gst-verification-api) â”€â”€ */
 function HeroSection() {
     return (
         <section className="relative min-h-0 lg:min-h-[100dvh] overflow-hidden px-[5%] lg:px-[6%] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-16">
@@ -104,19 +105,13 @@ function HeroSection() {
                                 Effortlessly verify candidate address claims, enforce work-from-home compliance boundaries, detect proxy logins, and validate the real-time presence of your on-field or remote workforce with robust anti-spoofing.
                             </p>
                             <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 items-center flex-wrap">
-                                <a
-                                    href="#contact"
-                                    className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2"
-                                >
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-[#B0DAFF] hover:bg-[#76bbf8] text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all flex items-center gap-2 cursor-pointer">
                                     <span>Get API Access</span>
                                     <ArrowRight className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="#contact"
-                                    className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all"
-                                >
+                                </button>
+                                <button type="button" onClick={() => openGlobalRegisterModal()} className="bg-white hover:bg-gray-100 text-[#0a1e36] font-semibold text-[14px] sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 rounded-[18px] shadow-[2px_2px_11.4px_0px_#00000040,_5px_-2px_8.7px_0px_#0084FF6B_inset] transition-all cursor-pointer">
                                     Book a Meeting
-                                </a>
+                                </button>
                             </div>
 
                             {/* Tag capabilities */}
@@ -129,7 +124,7 @@ function HeroSection() {
                         </div>
                     </div>
 
-                    {/* Right – product screenshots (identical to gst-verification-api) */}
+                    {/* Right â€“ product screenshots (identical to gst-verification-api) */}
                     <div className="lg:col-span-7 relative flex justify-center lg:justify-end items-center w-full mt-4 lg:mt-0">
                         <div className="flex items-center gap-3 sm:gap-6 md:gap-8 w-full max-w-[650px] lg:max-w-none mx-auto">
                             {/* Main card - left */}
@@ -166,7 +161,7 @@ function HeroSection() {
     );
 }
 
-/* ── 2. FEATURE CARD (Identical to gst-verification-api) ── */
+/* â”€â”€ 2. FEATURE CARD (Identical to gst-verification-api) â”€â”€ */
 function FeatureCard({
     icon,
     title,
@@ -259,7 +254,7 @@ function WhatCanYouDoSection() {
     );
 }
 
-/* ── 3. VERIFICATION CARDS SECTION (Big blue border box identical to gst-verification-api) ── */
+/* â”€â”€ 3. VERIFICATION CARDS SECTION (Big blue border box identical to gst-verification-api) â”€â”€ */
 function VerificationCardsSection() {
     return (
         <section className="relative py-8 sm:py-12 px-[5%] lg:px-[6%]">
@@ -357,7 +352,7 @@ function VerificationCardsSection() {
     );
 }
 
-/* ── 4. CONNECT API SECTION (Identical dual-column layout to gst-verification-api) ── */
+/* â”€â”€ 4. CONNECT API SECTION (Identical dual-column layout to gst-verification-api) â”€â”€ */
 function ConnectAPISection() {
     const workflows = [
         {
@@ -388,7 +383,7 @@ function ConnectAPISection() {
                     <div className="w-full max-w-[543px] flex flex-col">
                         <div className="w-full min-h-[190px] h-auto bg-gradient-to-b from-[#b2daff] to-[#92c8fc] border-2 border-[#54b4ff] rounded-[20px] p-6 sm:p-8 flex items-center shadow-[0_0_35px_rgba(84,180,255,0.45),0_0_12px_rgba(84,180,255,0.3)]">
                             <p className="text-[#081a2e] text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-[1.65]">
-                                Traditional physical address verification checks only prove where a candidate claims to live on paper—not where they are actually operating today. API integration options for enterprise HRMS, background screening portals, and field operations platforms.
+                                Traditional physical address verification checks only prove where a candidate claims to live on paperâ€”not where they are actually operating today. API integration options for enterprise HRMS, background screening portals, and field operations platforms.
                             </p>
                         </div>
 
@@ -436,19 +431,16 @@ function ConnectAPISection() {
 
                 {/* Centered Book a Demo CTA */}
                 <div className="mt-6 sm:mt-8 flex justify-center">
-                    <a
-                        href="#contact"
-                        className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                    >
+                    <button type="button" onClick={() => openGlobalRegisterModal()} className="inline-flex items-center justify-center bg-[#b0daff] hover:bg-[#8ec7fc] text-[#081a2e] font-semibold text-[15px] sm:text-[16px] py-3.5 px-12 rounded-[18px] shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
                         Book a Demo
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>
     );
 }
 
-/* ── 5. HOW IT WORKS (Identical interactive step-toggle to gst-verification-api) ── */
+/* â”€â”€ 5. HOW IT WORKS (Identical interactive step-toggle to gst-verification-api) â”€â”€ */
 function HowItWorksSection() {
     const [activeStep, setActiveStep] = useState<number | null>(1);
 
@@ -466,15 +458,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151]">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. Radius in meters around home address</span>
+                            <span>Radius in meters around home address</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Multi-point corporate client polygons</span>
+                            <span>Multi-point corporate client polygons</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. State and regional tax jurisdictions</span>
+                            <span>State and regional tax jurisdictions</span>
                         </div>
                     </div>
                 </div>
@@ -507,15 +499,15 @@ function HowItWorksSection() {
                     <div className="space-y-1.5 pl-3 text-[#374151] font-medium">
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>1. VPN and proxy server detection</span>
+                            <span>VPN and proxy server detection</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>2. Android &amp; iOS mock location app blocking</span>
+                            <span>Android &amp; iOS mock location app blocking</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
-                            <span>3. Hardware emulator &amp; GPS spoofing analysis</span>
+                            <span>Hardware emulator &amp; GPS spoofing analysis</span>
                         </div>
                     </div>
                 </div>
@@ -621,7 +613,7 @@ function HowItWorksSection() {
     );
 }
 
-/* ── 6. WHY API SECTION (Identical visual design to gst-verification-api) ── */
+/* â”€â”€ 6. WHY API SECTION (Identical visual design to gst-verification-api) â”€â”€ */
 function WhyAPISection() {
     return (
         <section className="relative py-10 sm:py-14 px-[5%] lg:px-[6%]">
@@ -641,7 +633,7 @@ function WhyAPISection() {
                             Why Geo-Fencing BGV Matters
                         </h2>
                         <p className="text-white text-[15px] sm:text-[16px] lg:text-[18px] font-normal leading-relaxed mb-4">
-                            In a world of remote work, gig economies, and decentralized operations, traditional address verification is no longer enough. Standard physical address checks only prove where a candidate claims to live on paper—not where they are actually logging in from or operating today.
+                            In a world of remote work, gig economies, and decentralized operations, traditional address verification is no longer enough. Standard physical address checks only prove where a candidate claims to live on paperâ€”not where they are actually logging in from or operating today.
                         </p>
                         <p className="text-white text-[15px] sm:text-[16px] lg:text-[18px] font-normal leading-relaxed mb-4">
                             Identity and address fraud have evolved. Candidates regularly use VPNs to mask their location, outsource their remote jobs, or log in from restricted geographical zones. Implementing geo-fenced verification protects your operational integrity:
@@ -740,7 +732,7 @@ function WhyAPISection() {
     );
 }
 
-/* ── 7. KEY BENEFITS SECTION (6 cards with BenefitCardGlow identical to gst-verification-api) ── */
+/* â”€â”€ 7. KEY BENEFITS SECTION (6 cards with BenefitCardGlow identical to gst-verification-api) â”€â”€ */
 function BenefitCardGlow() {
     return (
         <svg
@@ -887,7 +879,7 @@ function KeyBenefitsSection() {
     );
 }
 
-/* ── 8. FAQ SECTION (Identical accordion to gst-verification-api) ── */
+/* â”€â”€ 8. FAQ SECTION (Identical accordion to gst-verification-api) â”€â”€ */
 function FAQSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -938,7 +930,7 @@ function FAQSection() {
     );
 }
 
-/* ── 9. CTA SECTION (Interactive enterprise 2-column form identical to gst-verification-api) ── */
+/* â”€â”€ 9. CTA SECTION (Interactive enterprise 2-column form identical to gst-verification-api) â”€â”€ */
 function CTASection() {
     const apiOptions = [
         "Geo-Fencing BGV Verification API",
@@ -1150,7 +1142,7 @@ function CTASection() {
                                     <span className="text-white/60 text-xs ml-2 font-mono">POST /v1/geofence/verify</span>
                                 </div>
                                 <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold">
-                                    200 OK • 120ms
+                                    200 OK â€¢ 120ms
                                 </span>
                             </div>
 
@@ -1183,7 +1175,7 @@ function CTASection() {
                         </div>
 
                         <p className="text-white/60 text-xs text-center mt-4">
-                            Real-time GPS sync • Anti-spoofing &amp; VPN detection • Sub-300ms SLA
+                            Real-time GPS sync â€¢ Anti-spoofing &amp; VPN detection â€¢ Sub-300ms SLA
                         </p>
                     </div>
                 </div>
@@ -1192,7 +1184,7 @@ function CTASection() {
     );
 }
 
-/* ── MAIN EXPORT (Exact 9 Sections Matching gst-verification-api 1:1) ── */
+/* â”€â”€ MAIN EXPORT (Exact 9 Sections Matching gst-verification-api 1:1) â”€â”€ */
 export default function GeoFencingBGVPage() {
     const jsonLd = {
         "@context": "https://schema.org",
